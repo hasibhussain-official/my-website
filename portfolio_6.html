@@ -1,0 +1,2489 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ব্যক্তিগত পোর্টফোলিও</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --nav-top:#0d0d1a;--nav-top2:#15152b;--nav-mid:#7c3aed;--nav-bot:#1a1a30;
+  --accent:#ff2d75;--gold:#00f0ff;--neon2:#39ff88;--neon3:#ffb800;
+  --text:#f0f0fa;--text2:#c4c4dd;--text3:#9090b5;
+  --white:#fff;--bg:#0a0a14;--card:#15152b;--card2:#1d1d3a;
+  --border:#2f2f55;--border2:#46467a;
+  --link:#00f0ff;--success:#39ff88;--warn:#ffb800;
+  --grad1:linear-gradient(135deg,#7c3aed 0%,#ff2d75 50%,#00f0ff 100%);
+  --grad2:linear-gradient(135deg,#0d0d1a 0%,#1a1040 50%,#0d0d1a 100%);
+  --glow-p:0 0 24px rgba(124,58,237,0.55);--glow-pk:0 0 24px rgba(255,45,117,0.45);--glow-c:0 0 24px rgba(0,240,255,0.45);
+  --body-font:'Hind Siliguri',sans-serif;--serif:'Noto Serif Bengali',serif;
+}
+*{scrollbar-width:thin;scrollbar-color:var(--nav-mid) var(--bg)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--nav-mid),var(--accent));border-radius:6px}
+#particle-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.6}
+/* ===== DRAG & DROP ===== */
+.nav-draggable{cursor:grab}
+.nav-draggable.dragging-ghost{opacity:0.35}
+.drag-grip{cursor:grab;margin-right:4px;opacity:0.6;font-size:0.9rem}
+.sb-draggable{cursor:grab}
+.sb-draggable.dragging-ghost{opacity:0.35;background:rgba(124,58,237,0.25)}
+[draggable=true]{user-select:none}
+.item-card-draggable{cursor:grab}
+.item-card-draggable.dragging-ghost{opacity:0.35;outline:2px dashed var(--gold)}
+
+/* ===== LANG TOGGLE ===== */
+.lang-toggle{display:flex;align-items:center;background:rgba(124,58,237,0.12);border:1px solid var(--border2);border-radius:20px;padding:2px;margin-right:8px;gap:2px}
+.lang-btn{padding:5px 11px;border:none;background:none;color:var(--text3);font-size:0.72rem;font-weight:600;border-radius:16px;cursor:pointer;transition:all 0.2s;font-family:var(--body-font)}
+.lang-btn.active{background:var(--grad1);color:#fff;box-shadow:0 0 12px rgba(124,58,237,0.5)}
+
+@keyframes sectionPop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.page-layout,header,.main-nav,.admin-bar,.top-ribbon,footer{position:relative;z-index:2}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+body{font-family:var(--body-font);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;font-size:15px;position:relative}
+
+/* ===== TOP RIBBON ===== */
+.top-ribbon{background:var(--grad2);color:#b8b8e0;font-size:0.72rem;padding:6px 0;border-bottom:1px solid var(--border);position:relative;z-index:10}
+.top-ribbon-inner{max-width:1300px;margin:0 auto;padding:0 1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.25rem}
+.top-ribbon a{color:#b8b8e0;text-decoration:none;transition:color 0.2s}
+.top-ribbon a:hover{color:var(--gold);text-shadow:0 0 8px var(--gold)}
+
+/* ===== HEADER ===== */
+header{background:var(--grad2);color:#fff;padding:0;border-bottom:1px solid var(--border);position:relative;z-index:10;box-shadow:0 4px 30px rgba(124,58,237,0.25)}
+header::before{content:'';position:absolute;inset:0;background:var(--grad1);opacity:0.06;pointer-events:none}
+.header-inner{max-width:1300px;margin:0 auto;padding:1rem 1.5rem;display:flex;align-items:center;gap:1.5rem}
+.header-logo{width:80px;height:80px;border-radius:50%;border:2px solid transparent;background:linear-gradient(var(--nav-top),var(--nav-top)) padding-box,var(--grad1) border-box;box-shadow:var(--glow-p);object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:2.2rem;flex-shrink:0;cursor:pointer;overflow:hidden;transition:transform 0.3s}
+.header-logo:hover{transform:scale(1.08) rotate(3deg)}
+.header-logo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.header-text{flex:1}
+.header-title{font-family:var(--serif);font-size:1.9rem;font-weight:700;background:var(--grad1);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2;margin-bottom:0.2rem;filter:drop-shadow(0 0 12px rgba(124,58,237,0.4))}
+.header-sub{font-size:0.85rem;color:var(--gold);letter-spacing:1.5px;text-shadow:0 0 10px rgba(0,240,255,0.4)}
+.header-sub2{font-size:0.8rem;color:var(--text3);margin-top:0.2rem}
+.header-right{text-align:right;flex-shrink:0}
+.header-date{font-size:0.75rem;color:var(--text3);margin-bottom:0.4rem}
+.admin-login-btn{padding:7px 16px;background:rgba(124,58,237,0.15);border:1px solid var(--border2);border-radius:20px;color:#fff;font-size:0.8rem;cursor:pointer;font-family:var(--body-font);transition:all 0.25s}
+.admin-login-btn:hover{background:rgba(124,58,237,0.3);border-color:var(--gold);box-shadow:var(--glow-c)}
+.admin-login-btn.active{background:rgba(255,45,117,0.25);border-color:var(--accent);color:#ffd0e0;box-shadow:var(--glow-pk)}
+
+/* ===== MAIN NAV ===== */
+.main-nav{background:linear-gradient(90deg,var(--nav-top2),#1d1040,var(--nav-top2));position:sticky;top:0;z-index:1000;box-shadow:0 4px 24px rgba(124,58,237,0.3);border-bottom:1px solid var(--border)}
+.main-nav-inner{max-width:1300px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:stretch;min-height:44px;flex-wrap:wrap}
+.nav-item{position:relative}
+.nav-btn{padding:0 16px;height:44px;background:none;border:none;color:#d0d0ee;font-size:0.83rem;font-family:var(--body-font);cursor:pointer;display:flex;align-items:center;gap:5px;white-space:nowrap;border-right:1px solid rgba(255,255,255,0.07);transition:all 0.2s;position:relative}
+.nav-btn:hover,.nav-btn.active{background:rgba(124,58,237,0.2);color:#fff;text-shadow:0 0 10px rgba(0,240,255,0.6)}
+.nav-btn.active::after{content:'';position:absolute;bottom:0;left:10%;right:10%;height:2px;background:var(--grad1);box-shadow:0 0 8px var(--gold)}
+.nav-btn .arrow{font-size:0.6rem;opacity:0.7}
+.nav-dropdown{display:none;position:absolute;top:44px;left:0;background:var(--card2);border:1px solid var(--border);border-top:3px solid var(--nav-mid);min-width:200px;box-shadow:0 8px 30px rgba(0,0,0,0.5);z-index:2000}
+.nav-item:hover .nav-dropdown{display:block}
+.nav-dropdown-item{display:block;padding:10px 16px;color:var(--text2);font-size:0.83rem;border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.15s;text-align:left;background:none;border-left:none;border-right:none;border-top:none;font-family:var(--body-font);width:100%}
+.nav-dropdown-item:hover{background:var(--nav-bot);color:var(--gold)}
+.nav-home{padding:0 16px;height:44px;background:rgba(124,58,237,0.25);border:none;color:#fff;font-size:0.83rem;font-family:var(--body-font);cursor:pointer;display:flex;align-items:center;gap:5px;border-right:1px solid rgba(255,255,255,0.1)}
+.nav-home:hover{background:rgba(255,45,117,0.25);text-shadow:0 0 8px var(--accent)}
+
+/* ===== ADMIN BAR ===== */
+.admin-bar{display:none;background:#fef3cd;border-bottom:2px solid var(--gold);padding:8px 1.5rem;position:sticky;top:44px;z-index:999}
+.admin-bar.show{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.admin-bar-title{font-size:0.78rem;color:#7a5800;font-weight:600;margin-right:4px}
+.a-btn{padding:5px 12px;border-radius:3px;font-size:0.75rem;cursor:pointer;border:1px solid;font-family:var(--body-font);transition:all 0.15s;white-space:nowrap}
+.a-btn.g{border-color:#1a7a1a;color:#1a7a1a;background:#e8f5e9}.a-btn.g:hover{background:#1a7a1a;color:#fff}
+.a-btn.b{border-color:#1a4a8a;color:#1a4a8a;background:#e8eef8}.a-btn.b:hover{background:#1a4a8a;color:#fff}
+.a-btn.r{border-color:#c8392b;color:#c8392b;background:#fdecea}.a-btn.r:hover{background:#c8392b;color:#fff}
+.a-btn.o{border-color:#c9a84c;color:#7a5800;background:#fef9e7}.a-btn.o:hover{background:#c9a84c;color:#000}
+.a-btn.p{border-color:#6a1a8a;color:#6a1a8a;background:#f3e8f8}.a-btn.p:hover{background:#6a1a8a;color:#fff}
+
+/* ===== PAGE LAYOUT ===== */
+.page-layout{max-width:1300px;margin:0 auto;padding:1.2rem 1.5rem;display:grid;grid-template-columns:240px 1fr;gap:1.2rem}
+.sidebar{flex-shrink:0}
+.main-content{min-width:0}
+
+/* ===== SIDEBAR ===== */
+.sidebar-widget{background:var(--card);border:1px solid var(--border);border-radius:2px;margin-bottom:1rem;overflow:hidden}
+.sidebar-widget-title{background:var(--nav-top);color:#fff;padding:8px 14px;font-size:0.82rem;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.sidebar-menu-item{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--border);cursor:pointer;font-size:0.83rem;color:var(--text2);transition:all 0.2s;position:relative;background:none;border-left:none;border-right:none;border-top:none;font-family:var(--body-font);width:100%;text-align:left}
+.sidebar-menu-item:hover{background:rgba(124,58,237,0.15);color:var(--gold);padding-left:18px}
+.sidebar-menu-item.active{background:rgba(124,58,237,0.2);color:#fff;font-weight:600;border-left:3px solid var(--accent)}
+.sidebar-menu-icon{font-size:1rem;flex-shrink:0}
+.sidebar-admin-btns{padding:8px;display:flex;gap:4px;flex-wrap:wrap;border-top:1px dashed #ddd;display:none}
+.admin-mode .sidebar-admin-btns{display:flex}
+.profile-widget{text-align:center;padding:1.2rem 1rem}
+.profile-pic{width:90px;height:90px;border-radius:50%;border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad1) border-box;box-shadow:var(--glow-p);margin:0 auto 0.75rem;display:flex;align-items:center;justify-content:center;font-size:2rem;overflow:hidden;cursor:pointer;transition:transform 0.3s}
+.profile-pic:hover{transform:scale(1.06)}
+.profile-pic img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.profile-name{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:0.2rem}
+.profile-role{font-size:0.78rem;color:var(--text3);margin-bottom:0.5rem}
+.profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-top:0.75rem}
+.stat-box{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:6px;text-align:center;transition:all 0.2s}
+.stat-box:hover{border-color:var(--gold);box-shadow:0 0 10px rgba(0,240,255,0.2)}
+.stat-num{font-size:1.1rem;font-weight:700;background:var(--grad1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat-label{font-size:0.65rem;color:var(--text3)}
+
+/* ===== BREADCRUMB ===== */
+.breadcrumb{background:var(--card);border:1px solid var(--border);padding:8px 14px;font-size:0.78rem;color:var(--text3);margin-bottom:1rem;border-radius:8px}
+.breadcrumb span{color:var(--link)}
+
+/* ===== CONTENT SECTIONS ===== */
+.content-section{display:none}
+.content-section.active{display:block}
+.section-title-bar{background:var(--grad1);color:#fff;padding:12px 18px;font-family:var(--serif);font-size:1.15rem;margin-bottom:1.2rem;border-radius:12px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 6px 24px rgba(124,58,237,0.35);position:relative;overflow:hidden}
+.section-edit-btn{padding:4px 10px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:3px;color:#fff;font-size:0.72rem;cursor:pointer;font-family:var(--body-font);display:none}
+.admin-mode .section-edit-btn{display:inline-block}
+.section-edit-btn:hover{background:rgba(255,255,255,0.25)}
+
+/* ===== ABOUT ===== */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.info-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem;transition:all 0.25s}
+.info-card:hover{border-color:var(--nav-mid);box-shadow:0 8px 28px rgba(124,58,237,0.2)}
+.info-card-title{font-size:0.8rem;font-weight:600;color:var(--gold);border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.5px;text-shadow:0 0 8px rgba(0,240,255,0.3)}
+.info-row{display:flex;gap:0.5rem;padding:6px 0;border-bottom:1px solid var(--border);font-size:0.83rem}
+.info-label{color:var(--text3);min-width:100px;flex-shrink:0}
+.info-val{color:var(--text);font-weight:500}
+.bio-box{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:0 14px 14px 0;padding:1.2rem;margin-bottom:1.2rem;font-size:0.9rem;line-height:1.8;color:var(--text2);box-shadow:0 4px 20px rgba(0,0,0,0.25)}
+
+/* ===== CAREER ===== */
+.career-timeline{position:relative;padding-left:1.5rem}
+.career-timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--nav-top),var(--border))}
+.career-item{position:relative;margin-bottom:1.5rem;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem;padding-left:1.3rem;transition:all 0.25s}
+.career-item:hover{border-color:var(--gold);box-shadow:0 8px 28px rgba(0,240,255,0.2);transform:translateX(4px)}
+.career-item::before{content:'';position:absolute;left:-1.78rem;top:1.3rem;width:13px;height:13px;border-radius:50%;background:var(--grad1);border:2px solid var(--bg);box-shadow:0 0 12px var(--nav-mid)}
+.career-org{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:#fff}
+.career-role{font-size:0.85rem;color:var(--gold);font-weight:600;margin:3px 0}
+.career-period{font-size:0.75rem;color:var(--text3);background:var(--card2);padding:3px 10px;border-radius:10px;display:inline-block;margin-bottom:8px;border:1px solid var(--border)}
+.career-desc{font-size:0.83rem;color:var(--text2);line-height:1.7}
+.career-media{display:flex;gap:0.5rem;margin-top:0.75rem;flex-wrap:wrap}
+.career-thumb{width:80px;height:60px;border-radius:2px;object-fit:cover;border:1px solid var(--border);cursor:pointer}
+
+/* ===== SKILLS ===== */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.1rem;transition:all 0.25s}
+.skill-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 10px 28px rgba(255,45,117,0.2)}
+.skill-name{font-size:0.88rem;font-weight:600;color:var(--text);margin-bottom:6px;display:flex;justify-content:space-between}
+.skill-bar-bg{height:9px;background:var(--card2);border-radius:5px;overflow:hidden;border:1px solid var(--border)}
+.skill-bar{height:100%;background:var(--grad1);border-radius:5px;transition:width 1s ease;box-shadow:0 0 12px rgba(124,58,237,0.6)}
+.skill-pct{font-size:0.75rem;color:var(--text3)}
+.skill-category{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:1.2rem;overflow:hidden}
+.skill-cat-title{background:var(--card2);padding:9px 16px;font-size:0.82rem;font-weight:600;color:var(--gold);border-bottom:1px solid var(--border)}
+
+/* ===== TRAINING ===== */
+.training-card{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:1.1rem;overflow:hidden;transition:all 0.25s}
+.training-card:hover{box-shadow:0 10px 30px rgba(57,255,136,0.15);border-color:var(--neon2)}
+.training-header{background:linear-gradient(90deg,var(--card2),var(--card));padding:13px 16px;border-bottom:1px solid var(--border);display:flex;gap:1rem;align-items:center}
+.training-icon{font-size:1.8rem}
+.training-title{font-size:0.95rem;font-weight:600;color:#fff}
+.training-org{font-size:0.78rem;color:var(--text3)}
+.training-date{font-size:0.72rem;color:var(--gold);font-weight:600}
+.training-body{padding:1rem}
+.training-media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:0.5rem;margin-top:0.75rem}
+.training-thumb{width:100%;height:75px;object-fit:cover;border-radius:2px;border:1px solid var(--border);cursor:pointer}
+
+/* ===== MEMORIES ===== */
+.memory-tabs{display:flex;border-bottom:2px solid var(--nav-top);margin-bottom:1rem}
+.mem-tab{padding:8px 16px;background:none;border:none;font-family:var(--body-font);font-size:0.83rem;cursor:pointer;color:var(--text3);border-bottom:2px solid transparent;margin-bottom:-2px;transition:all 0.2s}
+.mem-tab.active{color:var(--nav-top);border-bottom-color:var(--nav-top);font-weight:600}
+.memory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.75rem}
+.memory-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:all 0.25s}
+.memory-card:hover{box-shadow:0 10px 28px rgba(124,58,237,0.3);transform:translateY(-4px);border-color:var(--nav-mid)}
+.memory-img{width:100%;height:140px;object-fit:cover;display:block;background:#e8eef8}
+.memory-caption{padding:8px 10px;font-size:0.78rem;color:var(--text3)}
+.memory-year{font-size:0.7rem;color:var(--gold);font-weight:600}
+
+/* ===== PLAYLIST ===== */
+.playlist-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.playlist-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all 0.25s}
+.playlist-card:hover{box-shadow:0 10px 28px rgba(0,240,255,0.2);border-color:var(--gold)}
+.playlist-thumb{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.playlist-thumb iframe{width:100%;height:100%;border:none}
+.playlist-info{padding:10px 12px}
+.playlist-title{font-size:0.85rem;font-weight:600;color:var(--text);margin-bottom:4px}
+.playlist-type{display:inline-block;padding:2px 8px;border-radius:10px;font-size:0.7rem;background:rgba(124,58,237,0.2);color:var(--gold);margin-right:4px;border:1px solid var(--border)}
+
+/* ===== LIBRARY ===== */
+.library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem}
+.book-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:all 0.3s}
+.book-card:hover{box-shadow:0 12px 32px rgba(255,184,0,0.2);transform:translateY(-5px) scale(1.02);border-color:var(--neon3)}
+.book-cover{width:100%;height:200px;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:3rem;color:#fff;background:var(--grad1)}
+.book-cover img{width:100%;height:100%;object-fit:cover}
+.book-info{padding:10px}
+.book-title{font-size:0.83rem;font-weight:600;color:var(--text);margin-bottom:3px}
+.book-author{font-size:0.75rem;color:var(--text3);margin-bottom:6px}
+.book-pdf-btn{padding:5px 10px;border:1px solid var(--gold);color:var(--gold);background:none;border-radius:8px;font-size:0.72rem;cursor:pointer;font-family:var(--body-font);transition:all 0.2s;width:100%}
+.book-pdf-btn:hover{background:var(--gold);color:#000;box-shadow:0 0 14px var(--gold)}
+
+/* ===== BLOG ===== */
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem}
+.blog-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all 0.3s}
+.blog-card:hover{box-shadow:0 12px 32px rgba(255,45,117,0.2);transform:translateY(-4px);border-color:var(--accent)}
+.blog-img{width:100%;height:160px;object-fit:cover;display:block;background:#e8eef8}
+.blog-body{padding:1rem}
+.blog-date{font-size:0.72rem;color:var(--nav-mid);font-weight:600;margin-bottom:4px}
+.blog-title{font-size:0.95rem;font-weight:700;color:#fff;margin-bottom:6px}
+.blog-excerpt{font-size:0.82rem;color:var(--text2);line-height:1.7}
+.blog-tags{margin-top:8px;display:flex;gap:4px;flex-wrap:wrap}
+.blog-tag{padding:2px 8px;background:rgba(0,240,255,0.12);border:1px solid var(--border);border-radius:10px;font-size:0.7rem;color:var(--gold)}
+
+/* ===== COMMENTS ===== */
+.comment-form{background:var(--card);border:1px solid var(--border);border-radius:2px;padding:1rem;margin-bottom:1rem}
+.comment-form-title{font-size:0.88rem;font-weight:600;color:var(--nav-top);margin-bottom:0.75rem;border-bottom:1px solid var(--border);padding-bottom:6px}
+.comment-list{display:grid;gap:0.75rem}
+.comment-item{background:var(--card);border:1px solid var(--border);border-radius:2px;padding:0.9rem}
+.comment-meta{display:flex;justify-content:space-between;margin-bottom:6px}
+.comment-name{font-size:0.82rem;font-weight:600;color:var(--nav-top)}
+.comment-date{font-size:0.72rem;color:var(--text3)}
+.comment-text{font-size:0.83rem;color:var(--text2);line-height:1.7}
+
+/* ===== FORMS ===== */
+.form-group{margin-bottom:0.9rem}
+.form-label{display:block;font-size:0.8rem;color:var(--text2);margin-bottom:4px;font-weight:500}
+.form-input{width:100%;padding:8px 12px;border:1px solid var(--border2);border-radius:2px;font-size:0.83rem;font-family:var(--body-font);color:var(--text);transition:border 0.2s;background:#fff}
+.form-input:focus{outline:none;border-color:var(--nav-top);box-shadow:0 0 0 2px rgba(0,51,102,0.1)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}
+.btn-primary{padding:8px 20px;background:var(--nav-top);color:#fff;border:none;border-radius:2px;font-family:var(--body-font);font-size:0.83rem;cursor:pointer;transition:background 0.2s}
+.btn-primary:hover{background:var(--nav-top2)}
+.btn-secondary{padding:8px 20px;background:#fff;color:var(--text2);border:1px solid var(--border2);border-radius:2px;font-family:var(--body-font);font-size:0.83rem;cursor:pointer}
+.btn-secondary:hover{background:#f4f6f9}
+.btn-danger{padding:8px 20px;background:var(--accent);color:#fff;border:none;border-radius:2px;font-family:var(--body-font);font-size:0.83rem;cursor:pointer}
+
+/* ===== MODAL ===== */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:5000;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border:1px solid var(--border);border-top:4px solid var(--nav-top);border-radius:2px;width:100%;max-width:580px;max-height:90vh;overflow-y:auto;padding:1.5rem}
+.modal-title{font-family:var(--serif);font-size:1.2rem;color:var(--nav-top);margin-bottom:1.2rem;padding-bottom:8px;border-bottom:2px solid var(--nav-bot)}
+.modal-actions{display:flex;gap:0.5rem;justify-content:flex-end;margin-top:1.2rem;padding-top:0.75rem;border-top:1px solid var(--border)}
+
+/* ===== LOGIN ===== */
+.login-box{background:#fff;border:1px solid var(--border);border-top:4px solid var(--nav-top);border-radius:2px;width:360px;padding:2rem;margin:3rem auto}
+.login-title{font-family:var(--serif);font-size:1.3rem;color:var(--nav-top);text-align:center;margin-bottom:0.25rem}
+.login-sub{font-size:0.78rem;color:var(--text3);text-align:center;margin-bottom:1.5rem}
+.login-logo{text-align:center;font-size:2.5rem;margin-bottom:0.75rem}
+.login-error{background:#fdecea;border:1px solid #f5c6cb;border-radius:2px;padding:8px 12px;font-size:0.8rem;color:#c8392b;margin-bottom:0.75rem;display:none}
+.login-error.show{display:block}
+
+/* ===== ITEM ACTIONS ===== */
+.item-wrap{position:relative}
+.item-action-bar{display:none;gap:4px;margin-top:6px;flex-wrap:wrap}
+.admin-mode .item-action-bar{display:flex}
+
+/* ===== LIGHTBOX ===== */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:8000;align-items:center;justify-content:center}
+.lightbox.open{display:flex}
+.lightbox img,.lightbox video{max-width:90vw;max-height:88vh;border-radius:2px;object-fit:contain}
+.lb-close{position:absolute;top:1rem;right:1.5rem;font-size:2rem;color:#fff;cursor:pointer;background:none;border:none;line-height:1}
+
+/* ===== TOAST ===== */
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--nav-top);color:#fff;padding:10px 20px;border-radius:2px;font-size:0.82rem;z-index:9000;opacity:0;transition:opacity 0.3s;pointer-events:none;max-width:300px}
+.toast.show{opacity:1}
+
+/* ===== EMPTY ===== */
+.empty-state{text-align:center;padding:3rem 1rem;color:var(--text3);background:var(--card2);border:1px dashed var(--border2);border-radius:14px}
+.empty-icon{font-size:2.5rem;margin-bottom:0.75rem;opacity:0.5}
+.empty-text{font-size:0.83rem}
+
+/* ===== FOOTER ===== */
+footer{background:var(--nav-top);color:#8ab4e0;text-align:center;padding:1.5rem;font-size:0.78rem;margin-top:2rem;border-top:3px solid var(--gold)}
+footer a{color:#b0cef0;text-decoration:none}
+
+/* ===== HOME CARDS ===== */
+.home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-bottom:1.5rem}
+.home-card{background:var(--card);border:1px solid var(--border);border-radius:2px;padding:1.25rem;cursor:pointer;transition:all 0.2s;display:flex;flex-direction:column;align-items:center;text-align:center;gap:0.5rem}
+.home-card:hover{border-color:var(--nav-top);background:#f0f4f8;transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,51,102,0.1)}
+.home-card-icon{font-size:2.2rem}
+.home-card-title{font-size:0.85rem;font-weight:600;color:var(--nav-top)}
+.home-card-count{font-size:0.72rem;color:var(--text3)}
+.welcome-banner{background:var(--grad1);color:#fff;border-radius:16px;padding:1.6rem;margin-bottom:1.3rem;box-shadow:0 12px 40px rgba(124,58,237,0.4);position:relative;overflow:hidden}
+.welcome-banner::after{content:'';position:absolute;top:-50%;right:-10%;width:200px;height:200px;background:radial-gradient(circle,rgba(255,255,255,0.15),transparent 70%);border-radius:50%}
+.welcome-banner h2{font-family:var(--serif);font-size:1.3rem;margin-bottom:0.4rem}
+.welcome-banner p{font-size:0.83rem;opacity:0.85;line-height:1.7}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .page-layout{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .about-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .header-title{font-size:1.3rem}
+  .header-right{display:none}
+}
+@media(max-width:600px){
+  .main-nav-inner{overflow-x:auto;flex-wrap:nowrap}
+  .memory-grid,.library-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* EDITABLE */
+[data-edit]{transition:outline 0.15s}
+.admin-mode [data-edit]:hover{outline:2px dashed rgba(0,51,102,0.4);border-radius:2px;cursor:text}
+.admin-mode [data-edit][contenteditable=true]:focus{outline:2px solid var(--nav-top);border-radius:2px}
+
+/* ===== VIDEO WORKS ===== */
+.video-works-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.2rem}
+.vw-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all 0.3s;position:relative}
+.vw-card:hover{box-shadow:0 14px 36px rgba(255,45,117,0.25);transform:translateY(-5px);border-color:var(--accent)}
+.vw-thumb{position:relative;width:100%;aspect-ratio:16/9;background:#000;cursor:pointer;overflow:hidden}
+.vw-thumb iframe{width:100%;height:100%;border:none;pointer-events:none}
+.vw-thumb-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.25);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.2s}
+.vw-thumb:hover .vw-thumb-overlay{opacity:1}
+.vw-play{width:54px;height:54px;border-radius:50%;background:var(--grad1);box-shadow:0 0 24px rgba(124,58,237,0.7);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.4rem}
+.vw-info{padding:0.9rem}
+.vw-title{font-size:0.9rem;font-weight:700;color:#fff;margin-bottom:4px}
+.vw-meta{font-size:0.75rem;color:var(--text3);margin-bottom:6px}
+.vw-tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:0.7rem;background:rgba(0,240,255,0.12);border:1px solid var(--border);color:var(--gold);margin-right:4px;margin-bottom:2px}
+.vw-desc{font-size:0.8rem;color:var(--text2);line-height:1.6}
+
+/* ===== STAGE CARD ===== */
+.stage-card{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:1.1rem;overflow:hidden;display:flex;gap:0;position:relative;transition:all 0.3s}
+.stage-card:hover{box-shadow:0 14px 36px rgba(124,58,237,0.25);border-color:var(--nav-mid)}
+.stage-card-left{width:220px;flex-shrink:0;background:#e8eef8;overflow:hidden}
+.stage-card-left img{width:100%;height:100%;object-fit:cover;display:block}
+.stage-card-left-placeholder{width:100%;height:100%;min-height:160px;display:flex;align-items:center;justify-content:center;font-size:3rem;color:var(--text3)}
+.stage-card-right{padding:1rem;flex:1}
+.stage-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:4px}
+.stage-role{font-size:0.82rem;color:var(--gold);font-weight:600}
+.stage-venue{font-size:0.78rem;color:var(--text3);margin:3px 0}
+.stage-desc{font-size:0.82rem;color:var(--text2);line-height:1.7;margin-top:6px}
+.stage-media{display:flex;gap:0.5rem;margin-top:0.75rem;flex-wrap:wrap}
+
+/* ===== AWARDS ===== */
+.award-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem;display:flex;gap:1rem;align-items:flex-start;margin-bottom:0.8rem;transition:all 0.3s;position:relative}
+.award-card:hover{box-shadow:0 12px 32px rgba(255,184,0,0.25);transform:translateX(4px);border-color:var(--neon3)}
+.award-icon-wrap{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--neon3),var(--accent));box-shadow:0 0 20px rgba(255,184,0,0.5);display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0}
+.award-info{flex:1}
+.award-title{font-size:0.95rem;font-weight:700;color:#fff;margin-bottom:3px}
+.award-org{font-size:0.78rem;color:var(--gold);margin-bottom:3px}
+.award-year{font-size:0.72rem;color:var(--text3);background:var(--card2);padding:2px 8px;border-radius:10px;display:inline-block;border:1px solid var(--border)}
+.award-desc{font-size:0.8rem;color:var(--text2);line-height:1.6;margin-top:5px}
+
+@media(max-width:600px){.stage-card{flex-direction:column}.stage-card-left{width:100%;height:180px}}
+
+
+/* ===== HERO BANNER SLIDER ===== */
+.banner-slider{position:relative;width:100%;height:320px;overflow:hidden;background:var(--grad2);border-bottom:1px solid var(--border);box-shadow:0 8px 30px rgba(124,58,237,0.2)}
+.banner-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;display:flex;align-items:center;justify-content:center}
+.banner-slide.active{opacity:1;z-index:2}
+.banner-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.banner-slide-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,30,70,0.72) 0%,rgba(0,60,30,0.45) 100%)}
+.banner-slide-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem;z-index:3}
+.banner-slide-title{font-family:var(--serif);font-size:2rem;color:#fff;text-shadow:0 0 20px rgba(124,58,237,0.8),0 2px 12px rgba(0,0,0,0.7);margin-bottom:0.4rem;animation:bannerFadeUp 0.8s ease both}
+.banner-slide-sub{font-size:0.95rem;color:#d0e8ff;text-shadow:0 1px 6px rgba(0,0,0,0.6);letter-spacing:1.5px;animation:bannerFadeUp 0.8s 0.15s ease both}
+.banner-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;color:rgba(255,255,255,0.3);font-size:0.85rem}
+.banner-placeholder-icon{font-size:3rem;opacity:0.4}
+@keyframes bannerFadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* dots */
+.banner-dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:10}
+.banner-dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.4);border:none;cursor:pointer;transition:all 0.3s;padding:0}
+.banner-dot.active{background:var(--gold);transform:scale(1.3);box-shadow:0 0 10px var(--gold)}
+
+/* arrows */
+.banner-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.35);border:none;color:#fff;font-size:1.4rem;width:38px;height:38px;border-radius:50%;cursor:pointer;z-index:10;display:flex;align-items:center;justify-content:center;transition:background 0.2s;padding:0}
+.banner-arrow:hover{background:rgba(0,51,102,0.7)}
+.banner-arrow.left{left:14px}
+.banner-arrow.right{right:14px}
+
+/* admin upload overlay */
+.banner-upload-overlay{display:none;position:absolute;inset:0;background:rgba(0,0,0,0.45);z-index:20;align-items:center;justify-content:center;flex-direction:column;gap:0.75rem}
+.admin-mode .banner-slider:hover .banner-upload-overlay{display:flex}
+.banner-upload-btn{padding:9px 20px;background:var(--gold);color:#000;border:none;border-radius:3px;font-family:var(--body-font);font-size:0.82rem;cursor:pointer;font-weight:600}
+.banner-count-badge{position:absolute;top:10px;right:60px;background:rgba(0,0,0,0.5);color:#fff;font-size:0.7rem;padding:3px 9px;border-radius:10px;z-index:10}
+
+@media(max-width:768px){
+  .banner-slider{height:200px}
+  .banner-slide-title{font-size:1.3rem}
+  .banner-slide-sub{font-size:0.78rem}
+}
+
+</style>
+</head>
+<body>
+<canvas id="particle-canvas"></canvas>
+
+<!-- TOP RIBBON -->
+<div class="top-ribbon">
+  <div class="top-ribbon-inner">
+    <div>🇧🇩 গণপ্রজাতন্ত্রী বাংলাদেশ · ব্যক্তিগত পোর্টফোলিও</div>
+    <div id="top-ribbon-right">
+      <span id="current-datetime"></span>
+      &nbsp;|&nbsp;
+      <a href="#" onclick="showSection('home')">হোম</a> |
+      <a href="#" onclick="showSection('contact')">যোগাযোগ</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="header-logo" id="header-logo" onclick="triggerProfileImg()">
+      <img id="header-logo-img" src="" style="display:none" alt="profile">
+      <span id="header-logo-icon">👤</span>
+    </div>
+    <div class="header-text">
+      <div class="header-title" id="site-title" data-edit>আমার পোর্টফোলিও</div>
+      <div class="header-sub" id="site-subtitle" data-edit>ব্যক্তিগত ওয়েবসাইট</div>
+      <div class="header-sub2" id="site-dept" data-edit>পেশাদার পোর্টফোলিও · বাংলাদেশ</div>
+    </div>
+    <div class="header-right">
+      <div class="header-date" id="header-date-box"></div>
+      <div style="display:flex;align-items:center;justify-content:flex-end;gap:0">
+        <div class="lang-toggle">
+          <button class="lang-btn active" id="lang-bn-btn" onclick="setLang('bn')">বাং</button>
+          <button class="lang-btn" id="lang-en-btn" onclick="setLang('en')">EN</button>
+        </div>
+        <button class="admin-login-btn" id="admin-btn" onclick="handleAdminClick()">⚙️ <span id="admin-btn-label">অ্যাডমিন লগইন</span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO BANNER SLIDER -->
+<div class="banner-slider" id="banner-slider">
+  <div class="banner-count-badge" id="banner-badge" style="display:none"></div>
+
+  <!-- Default welcome slide (no image) -->
+  <div class="banner-slide active" id="banner-welcome">
+    <div class="banner-slide-overlay"></div>
+    <div class="banner-slide-text">
+      <div class="banner-slide-title" id="banner-main-title">স্বাগতম আমার পোর্টফোলিওতে</div>
+      <div class="banner-slide-sub" id="banner-main-sub">পেশাদার জীবন · দক্ষতা · অভিজ্ঞতা</div>
+    </div>
+    <div class="banner-placeholder" id="banner-empty-hint">
+      <div class="banner-placeholder-icon">🖼️</div>
+      <span>অ্যাডমিন মোডে ব্যানার ছবি যোগ করুন</span>
+    </div>
+  </div>
+  <!-- Dynamic slides injected here -->
+
+  <button class="banner-arrow left" id="banner-prev" onclick="bannerMove(-1)" style="display:none">‹</button>
+  <button class="banner-arrow right" id="banner-next" onclick="bannerMove(1)" style="display:none">›</button>
+  <div class="banner-dots" id="banner-dots"></div>
+
+  <!-- Admin upload overlay -->
+  <div class="banner-upload-overlay">
+    <button class="banner-upload-btn" onclick="document.getElementById('banner-img-input').click()">🖼️ ছবি যোগ করুন</button>
+    <button class="banner-upload-btn" style="background:rgba(200,57,43,0.85);color:#fff" onclick="openModal('manage-banner')">⚙️ ব্যানার পরিচালনা</button>
+  </div>
+</div>
+<input type="file" id="banner-img-input" accept="image/*" multiple style="display:none" onchange="addBannerImgs(event)">
+
+
+<!-- MAIN NAV -->
+<nav class="main-nav">
+  <div class="main-nav-inner" id="main-nav-inner">
+    <button class="nav-home" onclick="showSection('home')">🏠 হোম</button>
+    <!-- nav items rendered by JS -->
+  </div>
+</nav>
+
+<!-- ADMIN BAR -->
+<div class="admin-bar" id="admin-bar">
+  <span class="admin-bar-title">✏️ এডিট মোড চালু আছে</span>
+  <button class="a-btn g" onclick="openModal('add-youtube')">+ ইউটিউব</button>
+  <button class="a-btn g" onclick="openModal('add-stage')">+ মঞ্চ নাটক</button>
+  <button class="a-btn g" onclick="openModal('add-actlife')">+ অভিনয় স্মৃতি</button>
+  <button class="a-btn o" onclick="openModal('add-award')">+ পুরস্কার</button>
+  <button class="a-btn g" onclick="openModal('add-career')">+ ক্যারিয়ার</button>
+  <button class="a-btn g" onclick="openModal('add-youtube')">+ ইউটিউব কাজ</button>
+  <button class="a-btn g" onclick="openModal('add-stage')">+ মঞ্চ নাটক</button>
+  <button class="a-btn g" onclick="openModal('add-actlife')">+ অভিনয় স্মৃতি</button>
+  <button class="a-btn g" onclick="openModal('add-skill')">+ স্কিল</button>
+  <button class="a-btn g" onclick="openModal('add-training')">+ ট্রেনিং</button>
+  <button class="a-btn b" onclick="openModal('add-memory')">+ স্মৃতি</button>
+  <button class="a-btn b" onclick="openModal('add-playlist')">+ প্লেলিস্ট</button>
+  <button class="a-btn b" onclick="openModal('add-book')">+ বই</button>
+  <button class="a-btn b" onclick="openModal('add-blog')">+ ব্লগ</button>
+  <button class="a-btn o" onclick="openModal('add-nav')">+ মেনু</button>
+  <button class="a-btn o" onclick="openModal('edit-profile')">✏️ প্রোফাইল</button>
+  <button class="a-btn r" onclick="downloadSite()">⬇️ ডাউনলোড</button>
+  <button class="a-btn r" onclick="adminLogout()" style="margin-left:auto">🔒 লগআউট</button>
+</div>
+
+<!-- PAGE LAYOUT -->
+<div class="page-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <!-- Profile Widget -->
+    <div class="sidebar-widget">
+      <div class="sidebar-widget-title">👤 প্রোফাইল</div>
+      <div class="profile-widget">
+        <div class="profile-pic" id="sidebar-pic" onclick="triggerProfileImg()">
+          <img id="sidebar-pic-img" src="" style="display:none" alt="">
+          <span id="sidebar-pic-icon">👤</span>
+        </div>
+        <div class="profile-name" id="sb-name" data-edit>আপনার নাম</div>
+        <div class="profile-role" id="sb-role" data-edit>পেশা / পদবি</div>
+        <div class="profile-stats" id="sb-stats"></div>
+      </div>
+    </div>
+
+    <!-- Quick Menu -->
+    <div class="sidebar-widget">
+      <div class="sidebar-widget-title">
+        <span>📋 মেনু</span>
+      </div>
+      <div id="sidebar-menu"></div>
+      <div class="sidebar-admin-btns">
+        <button class="a-btn o" style="font-size:0.7rem" onclick="openModal('add-nav')">+ মেনু যোগ</button>
+      </div>
+    </div>
+
+    <!-- Contact Widget -->
+    <div class="sidebar-widget">
+      <div class="sidebar-widget-title">📞 যোগাযোগ</div>
+      <div style="padding:0.75rem">
+        <div class="info-row"><span class="info-label">📧 ইমেইল</span><span class="info-val" id="contact-email" data-edit>email@example.com</span></div>
+        <div class="info-row"><span class="info-label">📱 ফোন</span><span class="info-val" id="contact-phone" data-edit>+880-...</span></div>
+        <div class="info-row"><span class="info-label">📍 ঠিকানা</span><span class="info-val" id="contact-address" data-edit>বাংলাদেশ</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb" id="breadcrumb">🏠 <span>হোম</span></div>
+
+    <!-- HOME SECTION -->
+    <div class="content-section active" id="sec-home">
+      <div class="welcome-banner">
+        <h2 id="welcome-title" data-edit>স্বাগতম আমার পোর্টফোলিওতে</h2>
+        <p id="welcome-text" data-edit>এই ওয়েবসাইটে আমার পেশাদার জীবন, দক্ষতা, প্রশিক্ষণ এবং ব্যক্তিগত স্মৃতি তুলে ধরা হয়েছে। বিস্তারিত দেখতে উপরের মেনু বা নিচের কার্ডগুলো ব্যবহার করুন।</p>
+      </div>
+      <div class="home-grid" id="home-grid"></div>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <div class="content-section" id="sec-about">
+      <div class="section-title-bar">
+        <span>আমার সম্পর্কে</span>
+        <button class="section-edit-btn" onclick="openModal('edit-about')">✏️ এডিট</button>
+      </div>
+      <div class="bio-box" id="about-bio" data-edit>আপনার বিস্তারিত পরিচিতি এখানে লিখুন। আপনার শিক্ষাগত যোগ্যতা, পেশাদার অভিজ্ঞতা এবং জীবনের লক্ষ্য সম্পর্কে বলুন।</div>
+      <div class="about-grid">
+        <div class="info-card">
+          <div class="info-card-title">ব্যক্তিগত তথ্য</div>
+          <div class="info-row"><span class="info-label">পুরো নাম</span><span class="info-val" id="ab-fullname" data-edit>আপনার পুরো নাম</span></div>
+          <div class="info-row"><span class="info-label">জন্ম তারিখ</span><span class="info-val" id="ab-dob" data-edit>তারিখ</span></div>
+          <div class="info-row"><span class="info-label">জাতীয়তা</span><span class="info-val" id="ab-nationality" data-edit>বাংলাদেশি</span></div>
+          <div class="info-row"><span class="info-label">ধর্ম</span><span class="info-val" id="ab-religion" data-edit>ইসলাম</span></div>
+          <div class="info-row"><span class="info-label">বৈবাহিক অবস্থা</span><span class="info-val" id="ab-marital" data-edit>...</span></div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">শিক্ষাগত যোগ্যতা</div>
+          <div id="edu-list">
+            <div class="info-row"><span class="info-label">সর্বোচ্চ ডিগ্রি</span><span class="info-val" id="ab-edu" data-edit>ডিগ্রি / বিশ্ববিদ্যালয়</span></div>
+            <div class="info-row"><span class="info-label">বিষয়</span><span class="info-val" id="ab-subject" data-edit>বিষয়ের নাম</span></div>
+            <div class="info-row"><span class="info-label">পাসের বছর</span><span class="info-val" id="ab-gradyear" data-edit>বছর</span></div>
+          </div>
+          <div class="item-action-bar"><button class="a-btn b" onclick="openModal('edit-edu')">✏️ শিক্ষা এডিট</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAREER SECTION -->
+    <div class="content-section" id="sec-career">
+      <div class="section-title-bar">
+        <span>ক্যারিয়ার / কর্মজীবন</span>
+        <button class="section-edit-btn" onclick="openModal('add-career')">+ যোগ করুন</button>
+      </div>
+      <div class="career-timeline" id="career-list">
+        <div class="empty-state"><div class="empty-icon">🏢</div><div class="empty-text">অ্যাডমিন মোডে ক্যারিয়ার যোগ করুন।</div></div>
+      </div>
+    </div>
+
+    <!-- YOUTUBE SECTION -->
+    <div class="content-section" id="sec-youtube">
+      <div class="section-title-bar">
+        <span>🎬 ইউটিউব কাজের পোর্টফোলিও</span>
+        <button class="section-edit-btn" onclick="openModal('add-youtube')">+ ভিডিও যোগ</button>
+      </div>
+      <div style="background:#fff3e0;border:1px solid #ffe0b2;border-radius:2px;padding:10px 14px;margin-bottom:1rem;font-size:0.82rem;color:#7a4500">
+        💡 ইউটিউব লিংক দিলে ভিডিও এখানে দেখা যাবে। এটি আপনার অভিনয় কাজের ডিজিটাল পোর্টফোলিও।
+      </div>
+      <div style="margin-bottom:1rem;display:flex;gap:0.5rem;flex-wrap:wrap" id="yt-filter-bar">
+        <button class="yt-filter-btn active" onclick="filterYT('all',this)">সব</button>
+        <button class="yt-filter-btn" onclick="filterYT('নাটক',this)">নাটক</button>
+        <button class="yt-filter-btn" onclick="filterYT('টেলিফিল্ম',this)">টেলিফিল্ম</button>
+        <button class="yt-filter-btn" onclick="filterYT('বিজ্ঞাপন',this)">বিজ্ঞাপন</button>
+        <button class="yt-filter-btn" onclick="filterYT('অন্যান্য',this)">অন্যান্য</button>
+      </div>
+      <div class="yt-grid" id="youtube-list">
+        <div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">🎬</div><div class="empty-text">অ্যাডমিন মোডে ইউটিউব কাজ যোগ করুন।</div></div>
+      </div>
+    </div>
+
+    <!-- STAGE SECTION -->
+    <div class="content-section" id="sec-stage">
+      <div class="section-title-bar">
+        <span>🎭 মঞ্চ নাটকের পোর্টফোলিও</span>
+        <button class="section-edit-btn" onclick="openModal('add-stage')">+ নাটক যোগ</button>
+      </div>
+      <div id="stage-list">
+        <div class="empty-state"><div class="empty-icon">🎭</div><div class="empty-text">অ্যাডমিন মোডে মঞ্চ নাটক যোগ করুন।</div></div>
+      </div>
+    </div>
+
+    <!-- ACTING LIFE SECTION -->
+    <div class="content-section" id="sec-actlife">
+      <div class="section-title-bar">
+        <span>🌟 অভিনয় জীবনের স্মৃতি</span>
+        <button class="section-edit-btn" onclick="openModal('add-actlife')">+ স্মৃতি যোগ</button>
+      </div>
+      <div style="background:#f0f8ff;border:1px solid #b0d4f0;border-radius:2px;padding:10px 14px;margin-bottom:1rem;font-size:0.82rem;color:#003366">
+        🌟 অভিনয় জীবনের বিশেষ মুহূর্ত, পর্দার পেছনের গল্প, সহশিল্পীদের সাথে স্মৃতি এখানে সংরক্ষণ করুন।
+      </div>
+      <div class="actlife-tabs" style="display:flex;gap:0.5rem;margin-bottom:1rem;flex-wrap:wrap">
+        <button class="actlife-tab active" onclick="switchActTab('all',this)">📋 সব</button>
+        <button class="actlife-tab" onclick="switchActTab('behind',this)">🎥 পর্দার পেছনে</button>
+        <button class="actlife-tab" onclick="switchActTab('awards',this)">🏆 পুরস্কার</button>
+        <button class="actlife-tab" onclick="switchActTab('special',this)">🌟 বিশেষ মুহূর্ত</button>
+      </div>
+      <div id="actlife-list">
+        <div class="empty-state"><div class="empty-icon">🌟</div><div class="empty-text">অভিনয় জীবনের স্মৃতি যোগ করুন।</div></div>
+      </div>
+    </div>
+
+    <!-- SKILLS SECTION -->
+    <div class="content-section" id="sec-skills">
+      <div class="section-title-bar">
+        <span>দক্ষতা / স্কিলস</span>
+        <button class="section-edit-btn" onclick="openModal('add-skill')">+ যোগ করুন</button>
+      </div>
+      <div id="skills-container">
+        <div class="empty-state"><div class="empty-icon">💡</div><div class="empty-text">অ্যাডমিন মোডে স্কিল যোগ করুন।</div></div>
+      </div>
+    </div>
+
+    <!-- TRAINING SECTION -->
+    <div class="content-section" id="sec-training">
+      <div class="section-title-bar">
+        <span>প্রশিক্ষণ / ট্রেনিং</span>
+        <button class="section-edit-btn" onclick="openModal('add-training')">+ যোগ করুন</button>
+      </div>
+      <div id="training-list">
+        <div class="empty-state"><div class="empty-icon">🎓</div><div class="empty-text">অ্যাডমিন মোডে ট্রেনিং যোগ করুন।</div></div>
+      </div>
+    </div>
+
+    <!-- MEMORIES SECTION -->
+    <div class="content-section" id="sec-memories">
+      <div class="section-title-bar">
+        <span>স্মৃতি / গ্যালারি</span>
+        <button class="section-edit-btn" onclick="openModal('add-memory')">+ যোগ করুন</button>
+      </div>
+      <div class="memory-tabs">
+        <button class="mem-tab active" onclick="switchMemTab('family',this)">👨‍👩‍👧 পারিবারিক</button>
+        <button class="mem-tab" onclick="switchMemTab('school',this)">🏫 স্কুল/কলেজ</button>
+        <button class="mem-tab" onclick="switchMemTab('other',this)">📸 অন্যান্য</button>
+      </div>
+      <div id="mem-family" class="memory-tab-content">
+        <div class="empty-state"><div class="empty-icon">👨‍👩‍👧</div><div class="empty-text">পারিবারিক স্মৃতি যোগ করুন।</div></div>
+      </div>
+      <div id="mem-school" class="memory-tab-content" style="display:none">
+        <div class="empty-state"><div class="empty-icon">🏫</div><div class="empty-text">স্কুল/কলেজের স্মৃতি যোগ করুন।</div></div>
+      </div>
+      <div id="mem-other" class="memory-tab-content" style="display:none">
+        <div class="empty-state"><div class="empty-icon">📸</div><div class="empty-text">অন্যান্য স্মৃতি যোগ করুন।</div></div>
+      </div>
+    </div>
+
+    <!-- PLAYLIST SECTION -->
+    <div class="content-section" id="sec-playlist">
+      <div class="section-title-bar">
+        <span>প্লেলিস্ট / পছন্দের মিডিয়া</span>
+        <button class="section-edit-btn" onclick="openModal('add-playlist')">+ যোগ করুন</button>
+      </div>
+      <div class="playlist-grid" id="playlist-list">
+        <div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">🎵</div><div class="empty-text">পছন্দের গান বা মুভি যোগ করুন।</div></div>
+      </div>
+    </div>
+
+    <!-- LIBRARY SECTION -->
+    <div class="content-section" id="sec-library">
+      <div class="section-title-bar">
+        <span>লাইব্রেরি / বইয়ের তাক</span>
+        <button class="section-edit-btn" onclick="openModal('add-book')">+ যোগ করুন</button>
+      </div>
+      <div class="library-grid" id="library-list">
+        <div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">📚</div><div class="empty-text">পছন্দের বই যোগ করুন।</div></div>
+      </div>
+    </div>
+
+    <!-- BLOG SECTION -->
+    <div class="content-section" id="sec-blog">
+      <div class="section-title-bar">
+        <span>ব্লগ কর্নার</span>
+        <button class="section-edit-btn" onclick="openModal('add-blog')">+ লিখুন</button>
+      </div>
+      <div class="blog-grid" id="blog-list">
+        <div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">✍️</div><div class="empty-text">ব্লগ লেখা শুরু করুন।</div></div>
+      </div>
+    </div>
+
+    <!-- CONTACT SECTION -->
+    <div class="content-section" id="sec-contact">
+      <div class="section-title-bar"><span>যোগাযোগ করুন</span></div>
+      <div style="background:var(--card);border:1px solid var(--border);padding:1.5rem;border-radius:2px;margin-bottom:1rem">
+        <div class="form-row" style="margin-bottom:0.9rem">
+          <div class="form-group"><label class="form-label">আপনার নাম *</label><input class="form-input" id="c-name" placeholder="আপনার পুরো নাম"></div>
+          <div class="form-group"><label class="form-label">ইমেইল *</label><input class="form-input" id="c-email" placeholder="email@example.com"></div>
+        </div>
+        <div class="form-group"><label class="form-label">বিষয়</label><input class="form-input" id="c-subject" placeholder="বার্তার বিষয়"></div>
+        <div class="form-group"><label class="form-label">বার্তা *</label><textarea class="form-input" id="c-msg" rows="4" placeholder="আপনার বার্তা লিখুন..."></textarea></div>
+        <button class="btn-primary" onclick="submitContact()">📨 পাঠান</button>
+      </div>
+    </div>
+
+    <!-- COMMENTS SECTION -->
+    <div class="content-section" id="sec-comments">
+      <div class="section-title-bar"><span>মন্তব্য / Comments</span></div>
+      <div class="comment-form">
+        <div class="comment-form-title">💬 মন্তব্য করুন</div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">নাম *</label><input class="form-input" id="cm-name" placeholder="আপনার নাম"></div>
+          <div class="form-group"><label class="form-label">ইমেইল (ঐচ্ছিক)</label><input class="form-input" id="cm-email" placeholder="email@example.com"></div>
+        </div>
+        <div class="form-group"><label class="form-label">মন্তব্য *</label><textarea class="form-input" id="cm-text" rows="3" placeholder="আপনার মন্তব্য লিখুন..."></textarea></div>
+        <button class="btn-primary" onclick="submitComment()">মন্তব্য করুন</button>
+      </div>
+      <div class="comment-list" id="comment-list">
+        <div class="empty-state"><div class="empty-icon">💬</div><div class="empty-text">এখনো কোনো মন্তব্য নেই।</div></div>
+      </div>
+    </div>
+
+    <!-- YOUTUBE WORKS SECTION -->
+    <div class="content-section" id="sec-youtube">
+      <div class="section-title-bar">
+        <span>📺 ইউটিউব নাটক / ভিডিও কাজ</span>
+        <button class="section-edit-btn" onclick="openModal('add-youtube')">+ যোগ করুন</button>
+      </div>
+      <div style="background:#fef9e7;border:1px solid #f0d080;border-radius:2px;padding:10px 14px;margin-bottom:1rem;font-size:0.8rem;color:#7a5800">
+        💡 ইউটিউব URL যোগ করলে ভিডিও স্বয়ংক্রিয়ভাবে এখানে দেখাবে।
+      </div>
+      <div style="margin-bottom:0.75rem;display:flex;gap:0.5rem;flex-wrap:wrap" id="yt-filter-bar">
+        <button class="a-btn b" onclick="filterYT('all',this)" style="font-size:0.75rem">সব</button>
+      </div>
+      <div class="video-works-grid" id="youtube-grid">
+        <div class="empty-state"><div class="empty-icon">📺</div><div class="empty-text">অ্যাডমিন মোডে ইউটিউব নাটক যোগ করুন।</div></div>
+      </div>
+    </div>
+
+    <!-- STAGE WORKS SECTION -->
+    <div class="content-section" id="sec-stage">
+      <div class="section-title-bar">
+        <span>🎭 মঞ্চ নাটক</span>
+        <button class="section-edit-btn" onclick="openModal('add-stage')">+ যোগ করুন</button>
+      </div>
+      <div id="stage-list">
+        <div class="empty-state"><div class="empty-icon">🎭</div><div class="empty-text">অ্যাডমিন মোডে মঞ্চ নাটক যোগ করুন।</div></div>
+      </div>
+    </div>
+
+    <!-- ACTING LIFE SECTION -->
+    <div class="content-section" id="sec-actlife">
+      <div class="section-title-bar">
+        <span>🌟 অভিনয় জীবনের স্মৃতি</span>
+        <button class="section-edit-btn" onclick="openModal('add-actlife')">+ যোগ করুন</button>
+      </div>
+      <div class="memory-tabs">
+        <button class="mem-tab active" onclick="switchActTab('stage-mem',this)">🎭 মঞ্চের স্মৃতি</button>
+        <button class="mem-tab" onclick="switchActTab('shoot',this)">🎬 শুটিং স্মৃতি</button>
+        <button class="mem-tab" onclick="switchActTab('team',this)">👥 দলের সাথে</button>
+        <button class="mem-tab" onclick="switchActTab('act-other',this)">📸 অন্যান্য</button>
+      </div>
+      <div id="act-stage-mem" class="act-tab-content">
+        <div class="empty-state"><div class="empty-icon">🎭</div><div class="empty-text">মঞ্চের স্মৃতি যোগ করুন।</div></div>
+      </div>
+      <div id="act-shoot" class="act-tab-content" style="display:none">
+        <div class="empty-state"><div class="empty-icon">🎬</div><div class="empty-text">শুটিং স্মৃতি যোগ করুন।</div></div>
+      </div>
+      <div id="act-team" class="act-tab-content" style="display:none">
+        <div class="empty-state"><div class="empty-icon">👥</div><div class="empty-text">দলের সাথে ছবি যোগ করুন।</div></div>
+      </div>
+      <div id="act-act-other" class="act-tab-content" style="display:none">
+        <div class="empty-state"><div class="empty-icon">📸</div><div class="empty-text">অন্যান্য স্মৃতি যোগ করুন।</div></div>
+      </div>
+    </div>
+
+    <!-- AWARDS SECTION -->
+    <div class="content-section" id="sec-awards">
+      <div class="section-title-bar">
+        <span>🏆 পুরস্কার ও অর্জন</span>
+        <button class="section-edit-btn" onclick="openModal('add-award')">+ যোগ করুন</button>
+      </div>
+      <div id="awards-list">
+        <div class="empty-state"><div class="empty-icon">🏆</div><div class="empty-text">অ্যাডমিন মোডে পুরস্কার যোগ করুন।</div></div>
+      </div>
+    </div>
+
+    <!-- CUSTOM SECTIONS -->
+    <div id="custom-sections"></div>
+
+  </main>
+</div>
+
+<footer>
+  <p id="footer-text" data-edit>© ২০২৪ · ব্যক্তিগত পোর্টফোলিও · সর্বস্বত্ব সংরক্ষিত</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOut(event)">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLB()">
+  <button class="lb-close" onclick="closeLB()">✕</button>
+  <img id="lb-img" src="" alt="" style="display:none">
+  <video id="lb-vid" controls style="display:none;max-width:90vw;max-height:88vh"></video>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- HIDDEN FILE INPUT -->
+<input type="file" id="profile-img-input" accept="image/*" style="display:none" onchange="setProfileImg(event)">
+
+<script>
+/* ============================================================
+   DATA STORE
+============================================================ */
+const D = {
+  adminPass: 'admin123',
+  adminMode: false,
+  navItems: [
+    {id:'about', label:'আমার সম্পর্কে', label_en:'About Me', icon:'👤', sec:'sec-about'},
+    {id:'career', label:'ক্যারিয়ার', label_en:'Career', icon:'🏢', sec:'sec-career'},
+    {id:'youtube', label:'ইউটিউব কাজ', label_en:'YouTube Works', icon:'🎬', sec:'sec-youtube'},
+    {id:'stage', label:'মঞ্চ নাটক', label_en:'Stage Plays', icon:'🎭', sec:'sec-stage'},
+    {id:'actlife', label:'অভিনয় জীবন', label_en:'Acting Memories', icon:'🌟', sec:'sec-actlife'},
+    {id:'awards', label:'পুরস্কার', label_en:'Awards', icon:'🏆', sec:'sec-awards'},
+    {id:'skills', label:'দক্ষতা', label_en:'Skills', icon:'💡', sec:'sec-skills'},
+    {id:'training', label:'প্রশিক্ষণ', label_en:'Training', icon:'🎓', sec:'sec-training'},
+    {id:'memories', label:'স্মৃতি', label_en:'Memories', icon:'📸', sec:'sec-memories'},
+    {id:'playlist', label:'প্লেলিস্ট', label_en:'Playlist', icon:'🎵', sec:'sec-playlist'},
+    {id:'library', label:'লাইব্রেরি', label_en:'Library', icon:'📚', sec:'sec-library'},
+    {id:'blog', label:'ব্লগ', label_en:'Blog', icon:'✍️', sec:'sec-blog'},
+    {id:'comments', label:'মন্তব্য', label_en:'Comments', icon:'💬', sec:'sec-comments'},
+    {id:'contact', label:'যোগাযোগ', label_en:'Contact', icon:'📞', sec:'sec-contact'},
+  ],
+  career: [],
+  youtube: [],
+  stage: [],
+  actlife: {'stage-mem':[],'shoot':[],'team':[],'act-other':[]},
+  awards: [],
+  skills: [],
+  training: [],
+  memories: { family:[], school:[], other:[] },
+  playlist: [],
+  library: [],
+  blog: [],
+  comments: [],
+  custom: []
+};
+
+let currentSection = 'home';
+let activeMemTab = 'family';
+
+/* ============================================================
+   INIT
+============================================================ */
+function init() {
+  updateClock();
+  setInterval(updateClock, 1000);
+  buildNav();
+  buildSidebarMenu();
+  buildHomeGrid();
+  buildStats();
+  initBanner();
+  initParticles();
+  initScrollReveal();
+}
+
+function updateClock() {
+  const now = new Date();
+  const opts = {weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit', timeZone:'Asia/Dhaka'};
+  const str = now.toLocaleString('bn-BD', opts);
+  const el = document.getElementById('current-datetime');
+  const el2 = document.getElementById('header-date-box');
+  if(el) el.textContent = str;
+  if(el2) el2.textContent = str;
+}
+
+/* ============================================================
+   NAV BUILD
+============================================================ */
+function buildNav() {
+  const nav = document.getElementById('main-nav-inner');
+  const homeBtn = nav.querySelector('.nav-home');
+  nav.innerHTML = '';
+  nav.appendChild(homeBtn);
+
+  D.navItems.forEach((item, idx) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'nav-item' + (D.adminMode ? ' nav-draggable' : '');
+    wrap.draggable = D.adminMode;
+    wrap.dataset.navId = item.id;
+    if(D.adminMode) {
+      wrap.ondragstart = (e) => navDragStart(e, item.id, 'nav');
+      wrap.ondragover = (e) => e.preventDefault();
+      wrap.ondrop = (e) => navDrop(e, item.id, 'nav');
+      wrap.ondragend = navDragEnd;
+    }
+    const btn = document.createElement('button');
+    btn.className = 'nav-btn';
+    btn.innerHTML = `${D.adminMode?'<span class="drag-grip">⠿</span>':''}${item.icon} ${t(item.label, item.label_en)}`;
+    btn.onclick = () => { if(!D.dragging) showSection(item.id); };
+    wrap.appendChild(btn);
+
+    if(D.adminMode) {
+      const del = document.createElement('div');
+      del.className = 'nav-dropdown';
+      del.innerHTML = `<button class="nav-dropdown-item" onclick="removeNavItem('${item.id}')">🗑️ ${currentLang==='bn'?'মেনু মুছুন':'Remove menu'}</button>`;
+      wrap.appendChild(del);
+    }
+    nav.appendChild(wrap);
+  });
+
+  // custom
+  D.custom.forEach(cs => {
+    const wrap = document.createElement('div');
+    wrap.className = 'nav-item' + (D.adminMode ? ' nav-draggable' : '');
+    wrap.draggable = D.adminMode;
+    wrap.dataset.navId = 'custom_'+cs.id;
+    if(D.adminMode) {
+      wrap.ondragstart = (e) => navDragStart(e, 'custom_'+cs.id, 'nav');
+      wrap.ondragover = (e) => e.preventDefault();
+      wrap.ondrop = (e) => navDrop(e, 'custom_'+cs.id, 'nav');
+      wrap.ondragend = navDragEnd;
+    }
+    const btn = document.createElement('button');
+    btn.className = 'nav-btn';
+    btn.innerHTML = `${D.adminMode?'<span class="drag-grip">⠿</span>':''}${cs.icon||'📌'} ${t(cs.label, cs.label_en)}`;
+    btn.onclick = () => { if(!D.dragging) showSection('custom_'+cs.id); };
+    wrap.appendChild(btn);
+    nav.appendChild(wrap);
+  });
+}
+
+
+/* generic item-level drag reorder helper */
+function makeItemDraggable(div, arr, item, renderFn) {
+  if(!D.adminMode) return;
+  div.classList.add('item-card-draggable');
+  div.draggable = true;
+  div.ondragstart = (e) => { e.dataTransfer.setData('text/plain', String(item.id)); e.currentTarget.classList.add('dragging-ghost'); };
+  div.ondragover = (e) => e.preventDefault();
+  div.ondrop = (e) => {
+    e.preventDefault();
+    const draggedId = e.dataTransfer.getData('text/plain');
+    const fIdx = arr.findIndex(x=>String(x.id)===draggedId);
+    const tIdx = arr.findIndex(x=>x.id===item.id);
+    if(fIdx===-1||tIdx===-1||fIdx===tIdx) return;
+    const [moved] = arr.splice(fIdx,1);
+    arr.splice(tIdx,0,moved);
+    renderFn();
+    toast(currentLang==='bn'?'✅ ক্রম পরিবর্তিত হয়েছে':'✅ Order updated');
+  };
+  div.ondragend = (e) => e.currentTarget.classList.remove('dragging-ghost');
+}
+
+/* ---- DRAG & DROP (generic) ---- */
+function navDragStart(e, id, group) {
+  D.dragging = true;
+  e.dataTransfer.setData('text/plain', id);
+  e.dataTransfer.effectAllowed = 'move';
+  e.currentTarget.classList.add('dragging-ghost');
+}
+function navDragEnd(e) {
+  setTimeout(()=>{ D.dragging = false; }, 50);
+  e.currentTarget.classList.remove('dragging-ghost');
+}
+function navDrop(e, targetId, group) {
+  e.preventDefault();
+  const draggedId = e.dataTransfer.getData('text/plain');
+  if(draggedId === targetId) return;
+  reorderList(draggedId, targetId);
+}
+function reorderList(draggedId, targetId) {
+  // combine navItems + custom into one ordered concept using a unified array of ids
+  const allIds = [...D.navItems.map(n=>n.id), ...D.custom.map(c=>'custom_'+c.id)];
+  const fromIdx = allIds.indexOf(draggedId);
+  const toIdx = allIds.indexOf(targetId);
+  if(fromIdx===-1||toIdx===-1) return;
+
+  // build combined object list to reorder, then split back
+  const combined = [
+    ...D.navItems.map(n=>({...n, _type:'nav'})),
+    ...D.custom.map(c=>({...c, id:'custom_'+c.id, _type:'custom', _origId:c.id}))
+  ];
+  const fIdx = combined.findIndex(x=>x.id===draggedId);
+  const tIdx = combined.findIndex(x=>x.id===targetId);
+  if(fIdx===-1||tIdx===-1) return;
+  const [moved] = combined.splice(fIdx,1);
+  combined.splice(tIdx,0,moved);
+
+  D.navItems = combined.filter(x=>x._type==='nav').map(({_type,...rest})=>rest);
+  D.custom = combined.filter(x=>x._type==='custom').map(x=>({id:x._origId, label:x.label, label_en:x.label_en, icon:x.icon}));
+
+  buildNav();
+  buildSidebarMenu();
+  toast(currentLang==='bn'?'✅ ক্রম পরিবর্তিত হয়েছে':'✅ Order updated');
+}
+
+function buildSidebarMenu() {
+  const sm = document.getElementById('sidebar-menu');
+  sm.innerHTML = '';
+  const all = [
+    {id:'home', label:'হোম', label_en:'Home', icon:'🏠', _fixed:true},
+    ...D.navItems,
+    ...D.custom.map(c=>({id:'custom_'+c.id, label:c.label, label_en:c.label_en, icon:c.icon||'📌', sec:'sec-custom_'+c.id}))
+  ];
+  all.forEach(item => {
+    const btn = document.createElement('button');
+    btn.className = 'sidebar-menu-item' + (currentSection === item.id ? ' active' : '') + (D.adminMode && !item._fixed ? ' sb-draggable' : '');
+    btn.draggable = D.adminMode && !item._fixed;
+    btn.innerHTML = `${D.adminMode && !item._fixed ? '<span class="drag-grip">⠿</span>' : ''}<span class="sidebar-menu-icon">${item.icon}</span>${t(item.label, item.label_en)}`;
+    btn.onclick = () => { if(!D.dragging) showSection(item.id); };
+    if(D.adminMode && !item._fixed) {
+      btn.ondragstart = (e) => navDragStart(e, item.id, 'sidebar');
+      btn.ondragover = (e) => e.preventDefault();
+      btn.ondrop = (e) => navDrop(e, item.id, 'sidebar');
+      btn.ondragend = navDragEnd;
+    }
+    sm.appendChild(btn);
+  });
+}
+
+function buildHomeGrid() {
+  const g = document.getElementById('home-grid');
+  g.innerHTML = '';
+  D.navItems.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'home-card';
+    card.style.animation = `sectionPop 0.45s ease both`;
+    card.style.animationDelay = (idx * 0.04) + 's';
+    let count = 0;
+    if(item.id==='career') count = D.career.length;
+    else if(item.id==='youtube') count = D.youtube.length;
+    else if(item.id==='stage') count = D.stage.length;
+    else if(item.id==='actlife') count = Object.values(D.actlife||{}).flat().length;
+    else if(item.id==='awards') count = (D.awards||[]).length;
+    else if(item.id==='skills') count = D.skills.length;
+    else if(item.id==='training') count = D.training.length;
+    else if(item.id==='memories') count = D.memories.family.length+D.memories.school.length+D.memories.other.length;
+    else if(item.id==='playlist') count = D.playlist.length;
+    else if(item.id==='library') count = D.library.length;
+    else if(item.id==='blog') count = D.blog.length;
+    else if(item.id==='comments') count = D.comments.length;
+    card.innerHTML = `<div class="home-card-icon">${item.icon}</div><div class="home-card-title">${t(item.label, item.label_en)}</div><div class="home-card-count">${count} ${currentLang==='bn'?'টি আইটেম':'items'}</div>`;
+    card.onclick = () => showSection(item.id);
+    g.appendChild(card);
+  });
+}
+
+function buildStats() {
+  const s = document.getElementById('sb-stats');
+  s.innerHTML = `
+    <div class="stat-box"><div class="stat-num">${D.youtube.length}</div><div class="stat-label">ইউটিউব</div></div>
+    <div class="stat-box"><div class="stat-num">${D.stage.length}</div><div class="stat-label">মঞ্চ নাটক</div></div>
+    <div class="stat-box"><div class="stat-num">${D.career.length}</div><div class="stat-label">কর্মস্থান</div></div>
+    <div class="stat-box"><div class="stat-num">${(D.awards||[]).length}</div><div class="stat-label">পুরস্কার</div></div>`;
+}
+
+/* ============================================================
+   SECTION SWITCH
+============================================================ */
+function showSection(id) {
+  document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById('sec-'+id) || document.getElementById('sec-custom_'+id);
+  if(target) { target.classList.add('active'); target.classList.remove('reveal-init'); requestAnimationFrame(()=>{ target.style.animation='none'; target.offsetHeight; target.style.animation='sectionPop 0.5s ease'; }); }
+  currentSection = id;
+  buildSidebarMenu();
+  // breadcrumb
+  const item = D.navItems.find(n=>n.id===id) || D.custom.find(c=>c.id===id) || {label:'হোম'};
+  document.getElementById('breadcrumb').innerHTML = `🏠 <span onclick="showSection('home')" style="cursor:pointer;color:var(--link)">হোম</span> › <span>${id==='home'?'হোম':item.label}</span>`;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ============================================================
+   ADMIN AUTH
+============================================================ */
+function handleAdminClick() {
+  if(D.adminMode) { adminLogout(); return; }
+  openModal('login');
+}
+
+function tryLogin() {
+  const pw = document.getElementById('login-pw').value;
+  const err = document.getElementById('login-err');
+  if(pw === D.adminPass) {
+    D.adminMode = true;
+    document.body.classList.add('admin-mode');
+    document.getElementById('admin-bar').classList.add('show');
+    document.getElementById('admin-btn').classList.add('active');
+    document.getElementById('admin-btn-label').textContent = currentLang==='bn' ? 'অ্যাডমিন মোড' : 'Admin Mode';
+    enableEditables();
+    buildNav();
+    buildSidebarMenu();
+    closeModal();
+    toast('✅ অ্যাডমিন মোড চালু হয়েছে');
+  } else {
+    err.classList.add('show');
+    err.textContent = '❌ ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।';
+  }
+}
+
+function adminLogout() {
+  D.adminMode = false;
+  document.body.classList.remove('admin-mode');
+  document.getElementById('admin-bar').classList.remove('show');
+  document.getElementById('admin-btn').classList.remove('active');
+  document.getElementById('admin-btn-label').textContent = currentLang==='bn' ? 'অ্যাডমিন লগইন' : 'Admin Login';
+  disableEditables();
+  buildNav();
+  buildSidebarMenu();
+  toast('🔒 লগআউট হয়েছে');
+}
+
+function enableEditables() {
+  document.querySelectorAll('[data-edit]').forEach(el => { el.contentEditable='true'; });
+}
+function disableEditables() {
+  document.querySelectorAll('[data-edit]').forEach(el => { el.contentEditable='false'; });
+}
+
+function changeAdminPass() {
+  const np = document.getElementById('new-pass').value.trim();
+  const cp = document.getElementById('confirm-pass').value.trim();
+  if(!np) return toast('পাসওয়ার্ড দিন');
+  if(np !== cp) return toast('পাসওয়ার্ড মিলছে না');
+  D.adminPass = np;
+  closeModal();
+  toast('✅ পাসওয়ার্ড পরিবর্তন হয়েছে');
+}
+
+/* ============================================================
+   NAV MANAGEMENT
+============================================================ */
+function removeNavItem(id) {
+  D.navItems = D.navItems.filter(n => n.id !== id);
+  buildNav();
+  buildSidebarMenu();
+  buildHomeGrid();
+  toast('মেনু মুছে গেছে');
+}
+
+function addNavItem(label, icon, type) {
+  const id = 'custom_'+Date.now();
+  if(type==='existing') {
+    // reuse existing hidden section? for now add as custom
+  }
+  D.custom.push({id:Date.now(), label, icon:icon||'📌'});
+  addCustomSection(Date.now(), label, icon);
+  buildNav();
+  buildSidebarMenu();
+  buildHomeGrid();
+  closeModal();
+  toast('✅ মেনু যোগ হয়েছে');
+}
+
+function addCustomSection(id, label, icon, labelEn) {
+  const cs = document.getElementById('custom-sections');
+  const sec = document.createElement('div');
+  sec.className = 'content-section';
+  sec.id = 'sec-custom_'+id;
+  sec.dataset.labelBn = label;
+  sec.dataset.labelEn = labelEn || '';
+  sec.innerHTML = `
+    <div class="section-title-bar"><span>${icon||'📌'} <span class="cs-title">${label}</span></span></div>
+    <div style="background:var(--card);border:1px dashed var(--border);padding:2rem;text-align:center;color:var(--text3)">
+      <p style="font-size:1.5rem;margin-bottom:0.5rem">${icon||'📌'}</p>
+      <p>${currentLang==='bn'?label+' সেকশনে কনটেন্ট যোগ করুন।':'Add content to the '+(labelEn||label)+' section.'}</p>
+      <div class="item-action-bar" style="justify-content:center;margin-top:1rem">
+        <button class="a-btn r" onclick="removeCustomSec('sec-custom_${id}','${id}')">🗑️ ${currentLang==='bn'?'সেকশন মুছুন':'Remove section'}</button>
+      </div>
+    </div>`;
+  cs.appendChild(sec);
+}
+
+function removeCustomSec(secId, id) {
+  document.getElementById(secId)?.remove();
+  D.custom = D.custom.filter(c => c.id != id);
+  buildNav();
+  buildSidebarMenu();
+  toast('সেকশন মুছে গেছে');
+}
+
+/* ============================================================
+   CAREER
+============================================================ */
+function saveCareer() {
+  const org = document.getElementById('car-org').value.trim();
+  if(!org) return toast('প্রতিষ্ঠানের নাম দিন');
+  const item = {
+    id: Date.now(),
+    org, role: document.getElementById('car-role').value,
+    period: document.getElementById('car-period').value,
+    desc: document.getElementById('car-desc').value,
+    img: null, video: null
+  };
+  const imgFile = document.getElementById('car-img').files[0];
+  const vid = document.getElementById('car-video').value;
+  if(vid) item.video = vid;
+
+  const finish = () => { D.career.unshift(item); renderCareer(); buildStats(); buildHomeGrid(); closeModal(); toast('✅ ক্যারিয়ার যোগ হয়েছে'); };
+  if(imgFile) {
+    const r = new FileReader();
+    r.onload = ev => { item.img = ev.target.result; finish(); };
+    r.readAsDataURL(imgFile);
+  } else finish();
+}
+
+function renderCareer() {
+  const el = document.getElementById('career-list');
+  if(!D.career.length) { el.innerHTML='<div class="empty-state"><div class="empty-icon">🏢</div><div class="empty-text">অ্যাডমিন মোডে ক্যারিয়ার যোগ করুন।</div></div>'; return; }
+  el.innerHTML = '';
+  D.career.forEach((item,i) => {
+    const div = document.createElement('div');
+    div.className = 'career-item item-wrap' + (D.adminMode ? ' item-card-draggable' : '');
+    div.draggable = D.adminMode;
+    if(D.adminMode) {
+      div.ondragstart = (e) => { e.dataTransfer.setData('text/plain', String(item.id)); e.currentTarget.classList.add('dragging-ghost'); };
+      div.ondragover = (e) => e.preventDefault();
+      div.ondrop = (e) => {
+        e.preventDefault();
+        const draggedId = parseInt(e.dataTransfer.getData('text/plain'));
+        const fIdx = D.career.findIndex(x=>x.id===draggedId);
+        const tIdx = D.career.findIndex(x=>x.id===item.id);
+        if(fIdx===-1||tIdx===-1||fIdx===tIdx) return;
+        const [moved] = D.career.splice(fIdx,1);
+        D.career.splice(tIdx,0,moved);
+        renderCareer();
+        toast(currentLang==='bn'?'✅ ক্রম পরিবর্তিত হয়েছে':'✅ Order updated');
+      };
+      div.ondragend = (e) => e.currentTarget.classList.remove('dragging-ghost');
+    }
+    div.innerHTML = `
+      <div class="career-org">${item.org}</div>
+      <div class="career-role">${item.role||''}</div>
+      ${item.period?`<span class="career-period">📅 ${item.period}</span>`:''}
+      ${item.desc?`<div class="career-desc">${item.desc}</div>`:''}
+      <div class="career-media">
+        ${item.img?`<img src="${item.img}" class="career-thumb" onclick="openLB('img','${item.img}')" alt="">`:''}
+        ${item.video?`<button class="a-btn b" onclick="openLB('vid','${item.video}')">▶ ভিডিও দেখুন</button>`:''}
+      </div>
+      <div class="item-action-bar">
+        ${i>0?`<button class="a-btn o" onclick="moveItem(D.career,${i},-1,'career')">↑</button>`:''}
+        ${i<D.career.length-1?`<button class="a-btn o" onclick="moveItem(D.career,${i},1,'career')">↓</button>`:''}
+        <button class="a-btn r" onclick="deleteCareer(${item.id})">🗑️ মুছুন</button>
+      </div>`;
+    el.appendChild(div);
+  });
+}
+
+function deleteCareer(id) { D.career=D.career.filter(c=>c.id!==id); renderCareer(); buildStats(); buildHomeGrid(); toast('মুছে গেছে'); }
+
+/* ============================================================
+   SKILLS
+============================================================ */
+function saveSkill() {
+  const name = document.getElementById('sk-name').value.trim();
+  if(!name) return toast('স্কিলের নাম দিন');
+  const item = {
+    id: Date.now(),
+    name, pct: parseInt(document.getElementById('sk-pct').value)||80,
+    category: document.getElementById('sk-cat').value||'সাধারণ'
+  };
+  D.skills.push(item);
+  renderSkills();
+  buildStats();
+  buildHomeGrid();
+  closeModal();
+  toast('✅ স্কিল যোগ হয়েছে');
+}
+
+function renderSkills() {
+  const el = document.getElementById('skills-container');
+  if(!D.skills.length) { el.innerHTML='<div class="empty-state"><div class="empty-icon">💡</div><div class="empty-text">অ্যাডমিন মোডে স্কিল যোগ করুন।</div></div>'; return; }
+  // group by category
+  const cats = {};
+  D.skills.forEach(s => { if(!cats[s.category]) cats[s.category]=[]; cats[s.category].push(s); });
+  el.innerHTML = '';
+  Object.entries(cats).forEach(([cat, skills]) => {
+    const div = document.createElement('div');
+    div.className = 'skill-category';
+    div.innerHTML = `<div class="skill-cat-title">📂 ${cat}</div>`;
+    const grid = document.createElement('div');
+    grid.className = 'skills-grid';
+    grid.style.padding = '1rem';
+    skills.forEach(sk => {
+      const card = document.createElement('div');
+      card.className = 'skill-card item-wrap';
+      card.innerHTML = `
+        <div class="skill-name"><span>${sk.name}</span><span class="skill-pct">${sk.pct}%</span></div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:${sk.pct}%"></div></div>
+        <div class="item-action-bar"><button class="a-btn r" onclick="deleteSkill(${sk.id})">🗑️</button></div>`;
+      makeItemDraggable(card, D.skills, sk, renderSkills);
+      grid.appendChild(card);
+    });
+    div.appendChild(grid);
+    el.appendChild(div);
+  });
+}
+
+function deleteSkill(id) { D.skills=D.skills.filter(s=>s.id!==id); renderSkills(); buildStats(); toast('মুছে গেছে'); }
+
+/* ============================================================
+   TRAINING
+============================================================ */
+function saveTraining() {
+  const title = document.getElementById('tr-title').value.trim();
+  if(!title) return toast('ট্রেনিংয়ের নাম দিন');
+  const item = {
+    id:Date.now(), title,
+    org: document.getElementById('tr-org').value,
+    date: document.getElementById('tr-date').value,
+    desc: document.getElementById('tr-desc').value,
+    imgs:[], pdf:null, video:null
+  };
+  const vid = document.getElementById('tr-video').value;
+  if(vid) item.video=vid;
+  const pdfFile = document.getElementById('tr-pdf').files[0];
+  const imgFiles = document.getElementById('tr-imgs').files;
+
+  let loaded = 0;
+  const total = imgFiles.length + (pdfFile?1:0);
+  const finish = () => {
+    loaded++;
+    if(loaded >= total || total===0) {
+      D.training.unshift(item);
+      renderTraining();
+      buildStats();
+      buildHomeGrid();
+      closeModal();
+      toast('✅ ট্রেনিং যোগ হয়েছে');
+    }
+  };
+  if(total===0) finish();
+  if(pdfFile) {
+    const r=new FileReader();
+    r.onload=ev=>{item.pdf={data:ev.target.result,name:pdfFile.name};finish();};
+    r.readAsDataURL(pdfFile);
+  }
+  Array.from(imgFiles).forEach(f => {
+    const r=new FileReader();
+    r.onload=ev=>{item.imgs.push(ev.target.result);finish();};
+    r.readAsDataURL(f);
+  });
+}
+
+function renderTraining() {
+  const el = document.getElementById('training-list');
+  if(!D.training.length) { el.innerHTML='<div class="empty-state"><div class="empty-icon">🎓</div><div class="empty-text">অ্যাডমিন মোডে ট্রেনিং যোগ করুন।</div></div>'; return; }
+  el.innerHTML='';
+  D.training.forEach((item,i)=>{
+    const div=document.createElement('div');
+    div.className='training-card item-wrap';
+    makeItemDraggable(div, D.training, item, renderTraining);
+    const thumbs = item.imgs.map(src=>`<img src="${src}" class="training-thumb" onclick="openLB('img','${src}')" alt="">`).join('');
+    div.innerHTML=`
+      <div class="training-header">
+        <div class="training-icon">🎓</div>
+        <div><div class="training-title">${item.title}</div><div class="training-org">${item.org||''}</div><div class="training-date">${item.date||''}</div></div>
+      </div>
+      <div class="training-body">
+        ${item.desc?`<p style="font-size:0.83rem;color:var(--text2);line-height:1.7;margin-bottom:0.75rem">${item.desc}</p>`:''}
+        ${item.imgs.length?`<div class="training-media-grid">${thumbs}</div>`:''}
+        <div style="display:flex;gap:0.5rem;margin-top:0.75rem;flex-wrap:wrap">
+          ${item.video?`<button class="a-btn b" onclick="openLB('vid','${item.video}')">▶ ভিডিও</button>`:''}
+          ${item.pdf?`<button class="a-btn o" onclick="downloadFile('${item.pdf.name}','${item.pdf.data}')">⬇️ PDF</button>`:''}
+        </div>
+        <div class="item-action-bar">
+          ${i>0?`<button class="a-btn o" onclick="moveItem(D.training,${i},-1,'training')">↑</button>`:''}
+          ${i<D.training.length-1?`<button class="a-btn o" onclick="moveItem(D.training,${i},1,'training')">↓</button>`:''}
+          <button class="a-btn r" onclick="deleteTr(${item.id})">🗑️ মুছুন</button>
+        </div>
+      </div>`;
+    el.appendChild(div);
+  });
+}
+
+function deleteTr(id) { D.training=D.training.filter(t=>t.id!==id); renderTraining(); buildStats(); toast('মুছে গেছে'); }
+
+/* ============================================================
+   MEMORIES
+============================================================ */
+function saveMemory() {
+  const caption = document.getElementById('mem-caption').value;
+  const year = document.getElementById('mem-year').value;
+  const tab = document.getElementById('mem-tab-sel').value;
+  const imgFiles = document.getElementById('mem-imgs').files;
+  const vid = document.getElementById('mem-video').value;
+  const text = document.getElementById('mem-text').value;
+  const pdf = document.getElementById('mem-pdf').files[0];
+
+  const finish = (item) => {
+    D.memories[tab].push(item);
+    renderMemories(tab);
+    buildStats();
+    buildHomeGrid();
+    closeModal();
+    toast('✅ স্মৃতি যোগ হয়েছে');
+  };
+
+  const item = {id:Date.now(), caption, year, video:vid, text};
+  item.imgs = [];
+
+  let loaded=0, total=imgFiles.length+(pdf?1:0);
+  const done=()=>{ loaded++; if(loaded>=total||total===0) finish(item); };
+
+  if(pdf) { const r=new FileReader(); r.onload=ev=>{item.pdf={data:ev.target.result,name:pdf.name};done();}; r.readAsDataURL(pdf); }
+  if(imgFiles.length) {
+    Array.from(imgFiles).forEach(f=>{
+      const r=new FileReader();
+      r.onload=ev=>{item.imgs.push(ev.target.result);done();};
+      r.readAsDataURL(f);
+    });
+  } else if(total===0) finish(item);
+}
+
+function switchMemTab(tab, btn) {
+  activeMemTab=tab;
+  document.querySelectorAll('.mem-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.memory-tab-content').forEach(c=>c.style.display='none');
+  document.getElementById('mem-'+tab).style.display='block';
+}
+
+function renderMemories(tab) {
+  const el = document.getElementById('mem-'+tab);
+  const items = D.memories[tab];
+  if(!items.length) { el.innerHTML='<div class="empty-state"><div class="empty-icon">📸</div><div class="empty-text">স্মৃতি যোগ করুন।</div></div>'; return; }
+  el.innerHTML='';
+  const grid = document.createElement('div');
+  grid.className = 'memory-grid';
+  items.forEach((item,i)=>{
+    const card=document.createElement('div');
+    card.className='memory-card item-wrap';
+    const firstImg = item.imgs&&item.imgs[0];
+    card.innerHTML=`
+      ${firstImg?`<img src="${firstImg}" class="memory-img" onclick="openLB('img','${firstImg}')" alt="">`:`<div class="memory-img" style="display:flex;align-items:center;justify-content:center;font-size:2rem">📷</div>`}
+      <div class="memory-caption">
+        ${item.year?`<div class="memory-year">📅 ${item.year}</div>`:''}
+        ${item.caption}
+        ${item.text?`<div style="margin-top:4px;font-size:0.75rem;color:var(--text2)">${item.text}</div>`:''}
+        <div style="display:flex;gap:4px;margin-top:4px;flex-wrap:wrap">
+          ${item.video?`<button class="a-btn b" style="font-size:0.65rem;padding:2px 6px" onclick="openLB('vid','${item.video}')">▶</button>`:''}
+          ${item.pdf?`<button class="a-btn o" style="font-size:0.65rem;padding:2px 6px" onclick="downloadFile('${item.pdf.name}','${item.pdf.data}')">PDF</button>`:''}
+        </div>
+      </div>
+      <div class="item-action-bar" style="padding:0 8px 8px">
+        <button class="a-btn r" onclick="deleteMem('${tab}',${item.id})">🗑️</button>
+      </div>`;
+    grid.appendChild(card);
+  });
+  el.appendChild(grid);
+}
+
+function deleteMem(tab,id) { D.memories[tab]=D.memories[tab].filter(m=>m.id!==id); renderMemories(tab); toast('মুছে গেছে'); }
+
+/* ============================================================
+   PLAYLIST
+============================================================ */
+function savePlaylist() {
+  const title = document.getElementById('pl-title').value.trim();
+  const url = document.getElementById('pl-url').value.trim();
+  if(!title||!url) return toast('শিরোনাম ও URL দিন');
+  const ytid = getYTId(url);
+  D.playlist.push({id:Date.now(), title, url, ytid, type: document.getElementById('pl-type').value});
+  renderPlaylist();
+  buildHomeGrid();
+  closeModal();
+  toast('✅ যোগ হয়েছে');
+}
+
+function renderPlaylist() {
+  const el = document.getElementById('playlist-list');
+  if(!D.playlist.length) { el.innerHTML='<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">🎵</div><div class="empty-text">প্লেলিস্ট যোগ করুন।</div></div>'; return; }
+  el.innerHTML='';
+  D.playlist.forEach((item,i)=>{
+    const card=document.createElement('div');
+    card.className='playlist-card item-wrap';
+    makeItemDraggable(card, D.playlist, item, renderPlaylist);
+    card.innerHTML=`
+      <div class="playlist-thumb">
+        ${item.ytid?`<iframe src="https://www.youtube.com/embed/${item.ytid}" allowfullscreen loading="lazy"></iframe>`:'<div style="display:flex;align-items:center;justify-content:center;height:100%;background:#e8eef8;font-size:2rem">🎵</div>'}
+      </div>
+      <div class="playlist-info">
+        <div class="playlist-title">${item.title}</div>
+        <span class="playlist-type">${item.type||'গান'}</span>
+        <div class="item-action-bar" style="margin-top:6px">
+          <button class="a-btn r" onclick="deletePL(${item.id})">🗑️</button>
+        </div>
+      </div>`;
+    el.appendChild(card);
+  });
+}
+
+function deletePL(id) { D.playlist=D.playlist.filter(p=>p.id!==id); renderPlaylist(); toast('মুছে গেছে'); }
+
+/* ============================================================
+   LIBRARY
+============================================================ */
+function saveBook() {
+  const title = document.getElementById('bk-title').value.trim();
+  if(!title) return toast('বইয়ের নাম দিন');
+  const item = {id:Date.now(), title, author:document.getElementById('bk-author').value, cover:null, pdf:null};
+  const coverFile = document.getElementById('bk-cover').files[0];
+  const pdfFile = document.getElementById('bk-pdf').files[0];
+
+  let loaded=0, total=(coverFile?1:0)+(pdfFile?1:0);
+  const finish=()=>{ loaded++; if(loaded>=total||total===0){D.library.push(item);renderLibrary();buildHomeGrid();closeModal();toast('✅ বই যোগ হয়েছে');} };
+  if(coverFile){const r=new FileReader();r.onload=ev=>{item.cover=ev.target.result;finish();};r.readAsDataURL(coverFile);}
+  if(pdfFile){const r=new FileReader();r.onload=ev=>{item.pdf={data:ev.target.result,name:pdfFile.name};finish();};r.readAsDataURL(pdfFile);}
+  if(total===0) finish();
+}
+
+function renderLibrary() {
+  const el = document.getElementById('library-list');
+  if(!D.library.length) { el.innerHTML='<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">📚</div><div class="empty-text">বই যোগ করুন।</div></div>'; return; }
+  el.innerHTML='';
+  D.library.forEach(item=>{
+    const card=document.createElement('div');
+    card.className='book-card item-wrap';
+    makeItemDraggable(card, D.library, item, renderLibrary);
+    card.innerHTML=`
+      <div class="book-cover">${item.cover?`<img src="${item.cover}" alt="${item.title}">`:'📖'}</div>
+      <div class="book-info">
+        <div class="book-title">${item.title}</div>
+        ${item.author?`<div class="book-author">✍️ ${item.author}</div>`:''}
+        ${item.pdf?`<button class="book-pdf-btn" onclick="downloadFile('${item.pdf.name}','${item.pdf.data}')">⬇️ PDF পড়ুন</button>`:''}
+        <div class="item-action-bar" style="margin-top:4px"><button class="a-btn r" onclick="deleteBook(${item.id})">🗑️</button></div>
+      </div>`;
+    el.appendChild(card);
+  });
+}
+
+function deleteBook(id) { D.library=D.library.filter(b=>b.id!==id); renderLibrary(); toast('মুছে গেছে'); }
+
+/* ============================================================
+   BLOG
+============================================================ */
+function saveBlog() {
+  const title = document.getElementById('bl-title').value.trim();
+  const text = document.getElementById('bl-text').value.trim();
+  if(!title) return toast('শিরোনাম দিন');
+  const item = {id:Date.now(), title, text, img:null, tags:document.getElementById('bl-tags').value, date:new Date().toLocaleDateString('bn-BD')};
+  const imgFile = document.getElementById('bl-img').files[0];
+  if(imgFile){const r=new FileReader();r.onload=ev=>{item.img=ev.target.result;D.blog.unshift(item);renderBlog();buildStats();buildHomeGrid();closeModal();toast('✅ পোস্ট প্রকাশিত');};r.readAsDataURL(imgFile);}
+  else{D.blog.unshift(item);renderBlog();buildStats();buildHomeGrid();closeModal();toast('✅ পোস্ট প্রকাশিত');}
+}
+
+function renderBlog() {
+  const el = document.getElementById('blog-list');
+  if(!D.blog.length) { el.innerHTML='<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">✍️</div><div class="empty-text">ব্লগ লেখা শুরু করুন।</div></div>'; return; }
+  el.innerHTML='';
+  D.blog.forEach(item=>{
+    const card=document.createElement('div');
+    card.className='blog-card item-wrap';
+    makeItemDraggable(card, D.blog, item, renderBlog);
+    const tags=(item.tags||'').split(',').filter(t=>t.trim()).map(t=>`<span class="blog-tag">${t.trim()}</span>`).join('');
+    card.innerHTML=`
+      ${item.img?`<img src="${item.img}" class="blog-img" alt="${item.title}">`:''}
+      <div class="blog-body">
+        <div class="blog-date">📅 ${item.date}</div>
+        <div class="blog-title">${item.title}</div>
+        <div class="blog-excerpt">${item.text}</div>
+        ${tags?`<div class="blog-tags">${tags}</div>`:''}
+        <div class="item-action-bar" style="margin-top:8px"><button class="a-btn r" onclick="deleteBlog(${item.id})">🗑️ মুছুন</button></div>
+      </div>`;
+    el.appendChild(card);
+  });
+}
+
+function deleteBlog(id) { D.blog=D.blog.filter(b=>b.id!==id); renderBlog(); buildStats(); toast('মুছে গেছে'); }
+
+/* ============================================================
+   COMMENTS
+============================================================ */
+function submitComment() {
+  const name = document.getElementById('cm-name').value.trim();
+  const text = document.getElementById('cm-text').value.trim();
+  if(!name||!text) return toast('নাম ও মন্তব্য দিন');
+  D.comments.push({id:Date.now(), name, email:document.getElementById('cm-email').value, text, date:new Date().toLocaleDateString('bn-BD')});
+  renderComments();
+  buildHomeGrid();
+  document.getElementById('cm-name').value='';
+  document.getElementById('cm-email').value='';
+  document.getElementById('cm-text').value='';
+  toast('✅ মন্তব্য যোগ হয়েছে');
+}
+
+function renderComments() {
+  const el = document.getElementById('comment-list');
+  if(!D.comments.length) { el.innerHTML='<div class="empty-state"><div class="empty-icon">💬</div><div class="empty-text">এখনো কোনো মন্তব্য নেই।</div></div>'; return; }
+  el.innerHTML='';
+  [...D.comments].reverse().forEach(c=>{
+    const div=document.createElement('div');
+    div.className='comment-item';
+    div.innerHTML=`<div class="comment-meta"><span class="comment-name">👤 ${c.name}</span><span class="comment-date">📅 ${c.date}</span></div><div class="comment-text">${c.text}</div>
+    <div class="item-action-bar"><button class="a-btn r" onclick="deleteCom(${c.id})">🗑️</button></div>`;
+    el.appendChild(div);
+  });
+}
+
+function deleteCom(id) { D.comments=D.comments.filter(c=>c.id!==id); renderComments(); toast('মুছে গেছে'); }
+
+function submitContact() {
+  const name=document.getElementById('c-name').value.trim();
+  const msg=document.getElementById('c-msg').value.trim();
+  if(!name||!msg) return toast('নাম ও বার্তা দিন');
+  toast('✅ বার্তা পাঠানো হয়েছে! ধন্যবাদ।');
+  document.getElementById('c-name').value='';
+  document.getElementById('c-email').value='';
+  document.getElementById('c-subject').value='';
+  document.getElementById('c-msg').value='';
+}
+
+/* ============================================================
+   PROFILE IMAGE
+============================================================ */
+function triggerProfileImg() { if(D.adminMode) document.getElementById('profile-img-input').click(); }
+function setProfileImg(e) {
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    const src=ev.target.result;
+    // header
+    document.getElementById('header-logo-img').src=src;
+    document.getElementById('header-logo-img').style.display='block';
+    document.getElementById('header-logo-icon').style.display='none';
+    // sidebar
+    document.getElementById('sidebar-pic-img').src=src;
+    document.getElementById('sidebar-pic-img').style.display='block';
+    document.getElementById('sidebar-pic-icon').style.display='none';
+  };
+  r.readAsDataURL(f);
+}
+
+/* ============================================================
+   UTILITIES
+============================================================ */
+function getYTId(url) {
+  const m=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\n?#]+)/);
+  return m?m[1]:null;
+}
+
+function moveItem(arr,idx,dir,renderFn) {
+  const ni=idx+dir;
+  if(ni<0||ni>=arr.length) return;
+  [arr[idx],arr[ni]]=[arr[ni],arr[idx]];
+  if(renderFn==='career') renderCareer();
+  else if(renderFn==='training') renderTraining();
+}
+
+function downloadFile(name,data) {
+  const a=document.createElement('a');a.href=data;a.download=name;a.click();
+}
+
+function openLB(type, src) {
+  const lb=document.getElementById('lightbox');
+  const img=document.getElementById('lb-img');
+  const vid=document.getElementById('lb-vid');
+  if(type==='img'){img.src=src;img.style.display='block';vid.style.display='none';}
+  else{const ytid=getYTId(src);if(ytid){img.style.display='none';vid.style.display='none';lb.innerHTML=`<button class="lb-close" onclick="closeLB()">✕</button><iframe src="https://www.youtube.com/embed/${ytid}" style="width:85vw;height:80vh;border:none;border-radius:4px" allowfullscreen></iframe>`;}else{vid.src=src;vid.style.display='block';img.style.display='none';}}
+  lb.classList.add('open');
+}
+
+function closeLB() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.getElementById('lightbox').innerHTML=`<button class="lb-close" onclick="closeLB()">✕</button><img id="lb-img" src="" alt="" style="display:none"><video id="lb-vid" controls style="display:none;max-width:90vw;max-height:88vh"></video>`;
+}
+
+function toast(msg) {
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._t);
+  t._t=setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+function downloadSite() {
+  const html=document.documentElement.outerHTML;
+  const blob=new Blob([html],{type:'text/html'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='portfolio.html';
+  a.click();
+  toast('⬇️ ডাউনলোড শুরু হয়েছে');
+}
+
+/* ============================================================
+   MODALS
+============================================================ */
+const MODALS = {
+  'login': () => `
+    <div class="login-logo">🔐</div>
+    <div class="login-title">অ্যাডমিন লগইন</div>
+    <div class="login-sub">অ্যাডমিন প্যানেলে প্রবেশ করতে পাসওয়ার্ড দিন</div>
+    <div class="login-error" id="login-err"></div>
+    <div class="form-group"><label class="form-label">পাসওয়ার্ড</label><input class="form-input" id="login-pw" type="password" placeholder="পাসওয়ার্ড" onkeydown="if(event.key==='Enter')tryLogin()"></div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal()">বাতিল</button>
+      <button class="btn-primary" onclick="tryLogin()">লগইন</button>
+    </div>`,
+
+  'add-career': () => `
+    <div class="modal-title">🏢 ক্যারিয়ার / কর্মস্থান যোগ</div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">প্রতিষ্ঠানের নাম *</label><input class="form-input" id="car-org" placeholder="অফিস/প্রতিষ্ঠানের নাম"></div>
+      <div class="form-group"><label class="form-label">পদবি / ডেজিগনেশন</label><input class="form-input" id="car-role" placeholder="আপনার পদবি"></div>
+    </div>
+    <div class="form-group"><label class="form-label">কর্মকাল</label><input class="form-input" id="car-period" placeholder="যেমন: ২০১৮ – ২০২৩"></div>
+    <div class="form-group"><label class="form-label">বিবরণ</label><textarea class="form-input" id="car-desc" rows="3" placeholder="কাজের বিবরণ..."></textarea></div>
+    <div class="form-group"><label class="form-label">ছবি আপলোড</label><input type="file" class="form-input" id="car-img" accept="image/*"></div>
+    <div class="form-group"><label class="form-label">ভিডিও URL (ইউটিউব)</label><input class="form-input" id="car-video" placeholder="https://youtube.com/watch?v=..."></div>
+    <div class="modal-actions"><button class="btn-secondary" onclick="closeModal()">বাতিল</button><button class="btn-primary" onclick="saveCareer()">সংরক্ষণ</button></div>`,
+
+  'add-skill': () => `
+    <div class="modal-title">💡 দক্ষতা / স্কিল যোগ</div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">স্কিলের নাম *</label><input class="form-input" id="sk-name" placeholder="যেমন: Microsoft Word"></div>
+      <div class="form-group"><label class="form-label">দক্ষতার মাত্রা (১-১০০)</label><input class="form-input" id="sk-pct" type="number" min="1" max="100" value="80"></div>
+    </div>
+    <div class="form-group"><label class="form-label">ক্যাটাগরি</label><input class="form-input" id="sk-cat" placeholder="যেমন: কম্পিউটার, ভাষা, প্রশাসনিক"></div>
+    <div class="modal-actions"><button class="btn-secondary" onclick="closeModal()">বাতিল</button><button class="btn-primary" onclick="saveSkill()">সংরক্ষণ</button></div>`,
+
+  'add-training': () => `
+    <div class="modal-title">🎓 প্রশিক্ষণ যোগ</div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">ট্রেনিংয়ের নাম *</label><input class="form-input" id="tr-title" placeholder="ট্রেনিং কোর্সের নাম"></div>
+      <div class="form-group"><label class="form-label">প্রতিষ্ঠান</label><input class="form-input" id="tr-org" placeholder="প্রশিক্ষণ প্রদানকারী"></div>
+    </div>
+    <div class="form-group"><label class="form-label">তারিখ / সাল</label><input class="form-input" id="tr-date" placeholder="যেমন: মার্চ ২০২২"></div>
+    <div class="form-group"><label class="form-label">বিবরণ / টেকনিক্যাল বিষয়</label><textarea class="form-input" id="tr-desc" rows="3" placeholder="ট্রেনিংয়ের বিস্তারিত..."></textarea></div>
+    <div class="form-group"><label class="form-label">ছবি আপলোড (একাধিক)</label><input type="file" class="form-input" id="tr-imgs" accept="image/*" multiple></div>
+    <div class="form-group"><label class="form-label">ভিডিও URL</label><input class="form-input" id="tr-video" placeholder="https://youtube.com/watch?v=..."></div>
+    <div class="form-group"><label class="form-label">PDF সার্টিফিকেট / নোট</label><input type="file" class="form-input" id="tr-pdf" accept=".pdf"></div>
+    <div class="modal-actions"><button class="btn-secondary" onclick="closeModal()">বাতিল</button><button class="btn-primary" onclick="saveTraining()">সংরক্ষণ</button></div>`,
+
+  'add-memory': () => `
+    <div class="modal-title">📸 স্মৃতি / গ্যালারি যোগ</div>
+    <div class="form-group"><label class="form-label">ক্যাটাগরি</label>
+      <select class="form-input" id="mem-tab-sel">
+        <option value="family">👨‍👩‍👧 পারিবারিক</option>
+        <option value="school">🏫 স্কুল/কলেজ</option>
+        <option value="other">📸 অন্যান্য</option>
+      </select>
+    </div>
+    <div class="form-group"><label class="form-label">ক্যাপশন / শিরোনাম</label><input class="form-input" id="mem-caption" placeholder="ছবির বিবরণ"></div>
+    <div class="form-group"><label class="form-label">সাল / তারিখ</label><input class="form-input" id="mem-year" placeholder="যেমন: ১৯৯৮"></div>
+    <div class="form-group"><label class="form-label">লেখা / বিবরণ</label><textarea class="form-input" id="mem-text" rows="2" placeholder="স্মৃতির বিবরণ..."></textarea></div>
+    <div class="form-group"><label class="form-label">ছবি আপলোড (একাধিক)</label><input type="file" class="form-input" id="mem-imgs" accept="image/*" multiple></div>
+    <div class="form-group"><label class="form-label">ভিডিও URL</label><input class="form-input" id="mem-video" placeholder="https://youtube.com/watch?v=..."></div>
+    <div class="form-group"><label class="form-label">PDF আপলোড</label><input type="file" class="form-input" id="mem-pdf" accept=".pdf"></div>
+    <div class="modal-actions"><button class="btn-secondary" onclick="closeModal()">বাতিল</button><button class="btn-primary" onclick="saveMemory()">সংরক্ষণ</button></div>`,
+
+  'add-playlist': () => `
+    <div class="modal-title">🎵 প্লেলিস্ট / মিডিয়া যোগ</div>
+    <div class="form-group"><label class="form-label">শিরোনাম *</label><input class="form-input" id="pl-title" placeholder="গান বা মুভির নাম"></div>
+    <div class="form-group"><label class="form-label">ইউটিউব URL *</label><input class="form-input" id="pl-url" placeholder="https://youtube.com/watch?v=..."></div>
+    <div class="form-group"><label class="form-label">ধরন</label>
+      <select class="form-input" id="pl-type">
+        <option>গান</option><option>মুভি</option><option>নাটক</option><option>অন্যান্য</option>
+      </select>
+    </div>
+    <div class="modal-actions"><button class="btn-secondary" onclick="closeModal()">বাতিল</button><button class="btn-primary" onclick="savePlaylist()">সংরক্ষণ</button></div>`,
+
+  'add-book': () => `
+    <div class="modal-title">📚 বই যোগ করুন</div>
+    <div class="form-group"><label class="form-label">বইয়ের নাম *</label><input class="form-input" id="bk-title" placeholder="বইয়ের নাম"></div>
+    <div class="form-group"><label class="form-label">লেখক</label><input class="form-input" id="bk-author" placeholder="লেখকের নাম"></div>
+    <div class="form-group"><label class="form-label">প্রচ্ছদের ছবি</label><input type="file" class="form-input" id="bk-cover" accept="image/*"></div>
+    <div class="form-group"><label class="form-label">PDF আপলোড</label><input type="file" class="form-input" id="bk-pdf" accept=".pdf"></div>
+    <div class="modal-actions"><button class="btn-secondary" onclick="closeModal()">বাতিল</button><button class="btn-primary" onclick="saveBook()">সংরক্ষণ</button></div>`,
+
+  'add-blog': () => `
+    <div class="modal-title">✍️ ব্লগ পোস্ট</div>
+    <div class="form-group"><label class="form-label">শিরোনাম *</label><input class="form-input" id="bl-title" placeholder="পোস্টের শিরোনাম"></div>
+    <div class="form-group"><label class="form-label">লেখা</label><textarea class="form-input" id="bl-text" rows="5" placeholder="আপনার লেখা এখানে লিখুন..."></textarea></div>
+    <div class="form-group"><label class="form-label">ছবি আপলোড</label><input type="file" class="form-input" id="bl-img" accept="image/*"></div>
+    <div class="form-group"><label class="form-label">ট্যাগ (কমা দিয়ে আলাদা)</label><input class="form-input" id="bl-tags" placeholder="শিক্ষা, অভিজ্ঞতা, ২০২৪"></div>
+    <div class="modal-actions"><button class="btn-secondary" onclick="closeModal()">বাতিল</button><button class="btn-primary" onclick="saveBlog()">প্রকাশ করুন</button></div>`,
+
+  'add-nav': () => `
+    <div class="modal-title">📋 নতুন মেনু / সেকশন</div>
+    <div class="form-group"><label class="form-label">মেনুর নাম (বাংলা) *</label><input class="form-input" id="nav-name" placeholder="যেমন: পুরস্কার ও অর্জন"></div>
+    <div class="form-group"><label class="form-label">Menu Name (English)</label><input class="form-input" id="nav-name-en" placeholder="e.g. Awards"></div>
+    <div class="form-group"><label class="form-label">আইকন (ইমোজি)</label><input class="form-input" id="nav-icon" placeholder="🏆" maxlength="4"></div>
+    <div class="modal-actions"><button class="btn-secondary" onclick="closeModal()">বাতিল</button><button class="btn-primary" onclick="saveNewNav()">তৈরি করুন</button></div>`,
+
+
+
+  'manage-banner': () => {
+    let html = '<div class="modal-title">🖼️ ব্যানার পরিচালনা</div>';
+    if(!bannerSlides.length) {
+      html += '<div class="empty-state"><div class="empty-icon">🖼️</div><div class="empty-text">কোনো ব্যানার ছবি নেই।</div></div>';
+    } else {
+      html += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:0.75rem;margin-bottom:1rem">';
+      bannerSlides.forEach((sl,i) => {
+        html += `<div style="position:relative;border:1px solid var(--border);border-radius:2px;overflow:hidden">
+          <img src="${sl.src}" style="width:100%;height:100px;object-fit:cover;display:block" alt="">
+          <div style="padding:6px">
+            <input class="form-input" style="font-size:0.72rem;padding:4px 6px;margin-bottom:4px" value="${sl.caption||''}" placeholder="শিরোনাম" onchange="bannerSlides[${i}].caption=this.value">
+            <input class="form-input" style="font-size:0.72rem;padding:4px 6px" value="${sl.sub||''}" placeholder="সাব-টাইটেল" onchange="bannerSlides[${i}].sub=this.value">
+          </div>
+          <button onclick="deleteBannerSlide(${sl.id});closeModal();openModal('manage-banner')" style="position:absolute;top:4px;right:4px;background:rgba(200,57,43,0.85);border:none;color:#fff;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:0.7rem">✕</button>
+        </div>`;
+      });
+      html += '</div>';
+    }
+    html += `<div style="display:flex;gap:0.5rem;justify-content:space-between;align-items:center;margin-top:0.5rem">
+      <button class="a-btn g" onclick="document.getElementById('banner-img-input').click();closeModal()">+ ছবি যোগ</button>
+      <div style="font-size:0.75rem;color:var(--text3)">স্লাইড বিরতি: ${BANNER_DELAY/1000} সেকেন্ড</div>
+      <button class="btn-secondary" onclick="closeModal()">বন্ধ করুন</button>
+    </div>`;
+    return html;
+  },
+
+  'add-youtube': () => `
+    <div class="modal-title">📺 ইউটিউব নাটক / ভিডিও যোগ</div>
+    <div class="form-group"><label class="form-label">নাটকের শিরোনাম *</label><input class="form-input" id="yt-title" placeholder="নাটকের নাম"></div>
+    <div class="form-group"><label class="form-label">ইউটিউব URL *</label><input class="form-input" id="yt-url" placeholder="https://youtube.com/watch?v=..."></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">আমার ভূমিকা / চরিত্র</label><input class="form-input" id="yt-role" placeholder="যেমন: নায়ক, খলনায়ক"></div>
+      <div class="form-group"><label class="form-label">পরিচালক</label><input class="form-input" id="yt-director" placeholder="পরিচালকের নাম"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">সাল / বছর</label><input class="form-input" id="yt-year" placeholder="২০২৩"></div>
+      <div class="form-group"><label class="form-label">ক্যাটাগরি</label>
+        <select class="form-input" id="yt-cat">
+          <option>নাটক</option><option>শর্টফিল্ম</option><option>ওয়েবফিল্ম</option><option>বিজ্ঞাপন</option><option>অন্যান্য</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">বিবরণ</label><textarea class="form-input" id="yt-desc" rows="2" placeholder="নাটকের সংক্ষিপ্ত বিবরণ..."></textarea></div>
+    <div class="modal-actions"><button class="btn-secondary" onclick="closeModal()">বাতিল</button><button class="btn-primary" onclick="saveYoutube()">সংরক্ষণ</button></div>`,
+
+  'add-stage': () => `
+    <div class="modal-title">🎭 মঞ্চ নাটক যোগ</div>
+    <div class="form-group"><label class="form-label">নাটকের শিরোনাম *</label><input class="form-input" id="st-title" placeholder="মঞ্চ নাটকের নাম"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">আমার ভূমিকা / চরিত্র</label><input class="form-input" id="st-role" placeholder="চরিত্রের নাম"></div>
+      <div class="form-group"><label class="form-label">পরিচালক</label><input class="form-input" id="st-director" placeholder="পরিচালকের নাম"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">ভেন্যু / মঞ্চের নাম</label><input class="form-input" id="st-venue" placeholder="যেমন: শিল্পকলা একাডেমি"></div>
+      <div class="form-group"><label class="form-label">সাল / তারিখ</label><input class="form-input" id="st-year" placeholder="২০২২"></div>
+    </div>
+    <div class="form-group"><label class="form-label">বিবরণ</label><textarea class="form-input" id="st-desc" rows="2" placeholder="নাটকের গল্প বা আমার অভিজ্ঞতা..."></textarea></div>
+    <div class="form-group"><label class="form-label">কভার / পোস্টার ছবি</label><input type="file" class="form-input" id="st-cover" accept="image/*"></div>
+    <div class="form-group"><label class="form-label">অতিরিক্ত ছবি (একাধিক)</label><input type="file" class="form-input" id="st-imgs" accept="image/*" multiple></div>
+    <div class="form-group"><label class="form-label">ভিডিও URL (ইউটিউব)</label><input class="form-input" id="st-video" placeholder="https://youtube.com/watch?v=..."></div>
+    <div class="modal-actions"><button class="btn-secondary" onclick="closeModal()">বাতিল</button><button class="btn-primary" onclick="saveStage()">সংরক্ষণ</button></div>`,
+
+  'add-actlife': () => `
+    <div class="modal-title">🌟 অভিনয় জীবনের স্মৃতি যোগ</div>
+    <div class="form-group"><label class="form-label">ক্যাটাগরি</label>
+      <select class="form-input" id="al-tab-sel">
+        <option value="stage-mem">🎭 মঞ্চের স্মৃতি</option>
+        <option value="shoot">🎬 শুটিং স্মৃতি</option>
+        <option value="team">👥 দলের সাথে</option>
+        <option value="act-other">📸 অন্যান্য</option>
+      </select>
+    </div>
+    <div class="form-group"><label class="form-label">শিরোনাম / ক্যাপশন</label><input class="form-input" id="al-caption" placeholder="স্মৃতির শিরোনাম"></div>
+    <div class="form-group"><label class="form-label">সাল / তারিখ</label><input class="form-input" id="al-year" placeholder="যেমন: ২০১৯"></div>
+    <div class="form-group"><label class="form-label">বিবরণ / গল্প</label><textarea class="form-input" id="al-text" rows="3" placeholder="এই স্মৃতির কথা লিখুন..."></textarea></div>
+    <div class="form-group"><label class="form-label">ছবি আপলোড (একাধিক)</label><input type="file" class="form-input" id="al-imgs" accept="image/*" multiple></div>
+    <div class="form-group"><label class="form-label">ভিডিও URL</label><input class="form-input" id="al-video" placeholder="https://youtube.com/watch?v=..."></div>
+    <div class="form-group"><label class="form-label">PDF আপলোড</label><input type="file" class="form-input" id="al-pdf" accept=".pdf"></div>
+    <div class="modal-actions"><button class="btn-secondary" onclick="closeModal()">বাতিল</button><button class="btn-primary" onclick="saveActLife()">সংরক্ষণ</button></div>`,
+
+  'add-award': () => `
+    <div class="modal-title">🏆 পুরস্কার / অর্জন যোগ</div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">পুরস্কারের নাম *</label><input class="form-input" id="aw-title" placeholder="পুরস্কারের নাম"></div>
+      <div class="form-group"><label class="form-label">আইকন (ইমোজি)</label><input class="form-input" id="aw-icon" placeholder="🏆" maxlength="4"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">প্রদানকারী সংস্থা</label><input class="form-input" id="aw-org" placeholder="প্রতিষ্ঠানের নাম"></div>
+      <div class="form-group"><label class="form-label">সাল</label><input class="form-input" id="aw-year" placeholder="২০২২"></div>
+    </div>
+    <div class="form-group"><label class="form-label">বিবরণ</label><textarea class="form-input" id="aw-desc" rows="2" placeholder="পুরস্কার সম্পর্কে বিস্তারিত..."></textarea></div>
+    <div class="modal-actions"><button class="btn-secondary" onclick="closeModal()">বাতিল</button><button class="btn-primary" onclick="saveAward()">সংরক্ষণ</button></div>`,
+
+  'edit-profile': () => `
+    <div class="modal-title">✏️ প্রোফাইল সম্পাদনা</div>
+    <div class="form-group"><label class="form-label">সাইটের শিরোনাম</label><input class="form-input" id="ep-title" value="${document.getElementById('site-title').textContent}"></div>
+    <div class="form-group"><label class="form-label">সাব-শিরোনাম</label><input class="form-input" id="ep-sub" value="${document.getElementById('site-subtitle').textContent}"></div>
+    <div class="form-group"><label class="form-label">বিভাগ / প্রতিষ্ঠান</label><input class="form-input" id="ep-dept" value="${document.getElementById('site-dept').textContent}"></div>
+    <div class="form-group"><label class="form-label">নাম (সাইডবার)</label><input class="form-input" id="ep-name" value="${document.getElementById('sb-name').textContent}"></div>
+    <div class="form-group"><label class="form-label">পেশা / পদবি</label><input class="form-input" id="ep-role" value="${document.getElementById('sb-role').textContent}"></div>
+    <div class="form-group"><label class="form-label">ইমেইল</label><input class="form-input" id="ep-email" value="${document.getElementById('contact-email').textContent}"></div>
+    <div class="form-group"><label class="form-label">ফোন</label><input class="form-input" id="ep-phone" value="${document.getElementById('contact-phone').textContent}"></div>
+    <div class="form-group"><label class="form-label">ঠিকানা</label><input class="form-input" id="ep-addr" value="${document.getElementById('contact-address').textContent}"></div>
+    <div style="border-top:1px solid var(--border);padding-top:0.75rem;margin-top:0.5rem">
+      <p style="font-size:0.78rem;color:var(--text3);margin-bottom:0.5rem">🔒 পাসওয়ার্ড পরিবর্তন</p>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">নতুন পাসওয়ার্ড</label><input class="form-input" id="new-pass" type="password" placeholder="নতুন পাসওয়ার্ড"></div>
+        <div class="form-group"><label class="form-label">পুনরায় দিন</label><input class="form-input" id="confirm-pass" type="password" placeholder="নিশ্চিত করুন"></div>
+      </div>
+      <button class="a-btn r" onclick="changeAdminPass()">পাসওয়ার্ড পরিবর্তন</button>
+    </div>
+    <div class="modal-actions"><button class="btn-secondary" onclick="closeModal()">বাতিল</button><button class="btn-primary" onclick="saveProfile()">সংরক্ষণ</button></div>`,
+};
+
+function saveNewNav() {
+  const label=document.getElementById('nav-name').value.trim();
+  const labelEn=document.getElementById('nav-name-en').value.trim();
+  const icon=document.getElementById('nav-icon').value||'📌';
+  if(!label) return toast('নাম দিন');
+  const id=Date.now();
+  D.custom.push({id, label, label_en:labelEn, icon});
+  addCustomSection(id, label, icon, labelEn);
+  buildNav();
+  buildSidebarMenu();
+  buildHomeGrid();
+  closeModal();
+  toast('✅ মেনু তৈরি হয়েছে');
+}
+
+function saveProfile() {
+  document.getElementById('site-title').textContent=document.getElementById('ep-title').value;
+  document.getElementById('site-subtitle').textContent=document.getElementById('ep-sub').value;
+  document.getElementById('site-dept').textContent=document.getElementById('ep-dept').value;
+  document.getElementById('sb-name').textContent=document.getElementById('ep-name').value;
+  document.getElementById('sb-role').textContent=document.getElementById('ep-role').value;
+  document.getElementById('contact-email').textContent=document.getElementById('ep-email').value;
+  document.getElementById('contact-phone').textContent=document.getElementById('ep-phone').value;
+  document.getElementById('contact-address').textContent=document.getElementById('ep-addr').value;
+  closeModal();toast('✅ প্রোফাইল সংরক্ষিত হয়েছে');
+}
+
+function openModal(type) {
+  const fn=MODALS[type];
+  if(!fn) return;
+  document.getElementById('modal-content').innerHTML=fn();
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function closeModal() { document.getElementById('modal-overlay').classList.remove('open'); }
+function closeModalOut(e) { if(e.target.id==='modal-overlay') closeModal(); }
+
+
+/* ============================================================
+   YOUTUBE WORKS
+============================================================ */
+function saveYoutube() {
+  const title = document.getElementById('yt-title').value.trim();
+  const url = document.getElementById('yt-url').value.trim();
+  if(!title || !url) return toast('শিরোনাম ও URL দিন');
+  const ytid = getYTId(url);
+  if(!ytid) return toast('সঠিক ইউটিউব URL দিন');
+  const item = {
+    id:Date.now(), title, url, ytid,
+    role: document.getElementById('yt-role').value,
+    director: document.getElementById('yt-director').value,
+    year: document.getElementById('yt-year').value,
+    category: document.getElementById('yt-cat').value||'নাটক',
+    desc: document.getElementById('yt-desc').value
+  };
+  D.youtube.push(item);
+  renderYoutube();
+  buildHomeGrid();
+  closeModal();
+  toast('✅ ভিডিও যোগ হয়েছে');
+}
+
+function renderYoutube(filter) {
+  const el = document.getElementById('youtube-grid');
+  let items = D.youtube;
+  if(filter && filter !== 'all') items = items.filter(i => i.category === filter);
+  if(!items.length) {
+    el.innerHTML='<div class="empty-state"><div class="empty-icon">📺</div><div class="empty-text">অ্যাডমিন মোডে ইউটিউব নাটক যোগ করুন।</div></div>';
+    return;
+  }
+  el.innerHTML = '';
+  items.forEach((item,i) => {
+    const card = document.createElement('div');
+    card.className = 'vw-card item-wrap';
+    makeItemDraggable(card, D.youtube, item, ()=>renderYoutube());
+    const tags = [item.category, item.year].filter(Boolean).map(t=>`<span class="vw-tag">${t}</span>`).join('');
+    card.innerHTML = `
+      <div class="vw-thumb" onclick="window.open('${item.url}','_blank')">
+        <img src="https://img.youtube.com/vi/${item.ytid}/mqdefault.jpg" style="width:100%;height:100%;object-fit:cover" alt="${item.title}">
+        <div class="vw-thumb-overlay"><div class="vw-play">▶</div></div>
+      </div>
+      <div class="vw-info">
+        <div class="vw-title">${item.title}</div>
+        <div class="vw-meta">
+          ${item.role ? `🎭 ভূমিকা: <strong>${item.role}</strong> &nbsp;` : ''}
+          ${item.director ? `🎬 পরিচালক: ${item.director}` : ''}
+        </div>
+        <div>${tags}</div>
+        ${item.desc ? `<div class="vw-desc" style="margin-top:6px">${item.desc}</div>` : ''}
+        <div class="item-action-bar">
+          ${i>0?`<button class="a-btn o" onclick="moveYT(${i},-1)">↑</button>`:''}
+          ${i<D.youtube.length-1?`<button class="a-btn o" onclick="moveYT(${i},1)">↓</button>`:''}
+          <button class="a-btn r" onclick="deleteYT(${item.id})">🗑️ মুছুন</button>
+        </div>
+      </div>`;
+    el.appendChild(card);
+  });
+  buildYTFilters();
+}
+
+function buildYTFilters() {
+  const bar = document.getElementById('yt-filter-bar');
+  if(!bar) return;
+  const cats = [...new Set(D.youtube.map(i=>i.category).filter(Boolean))];
+  bar.innerHTML = `<button class="a-btn b" onclick="filterYT('all',this)" style="font-size:0.75rem">সব</button>`;
+  cats.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'a-btn b';
+    b.style.fontSize = '0.75rem';
+    b.textContent = c;
+    b.onclick = () => filterYT(c, b);
+    bar.appendChild(b);
+  });
+}
+
+function filterYT(cat, btn) {
+  document.querySelectorAll('#yt-filter-bar .a-btn').forEach(b=>b.style.background='');
+  if(btn) btn.style.background='#1a4a8a'; btn.style.color='#fff';
+  renderYoutube(cat);
+}
+
+function moveYT(idx, dir) {
+  const ni = idx+dir;
+  if(ni<0||ni>=D.youtube.length) return;
+  [D.youtube[idx],D.youtube[ni]] = [D.youtube[ni],D.youtube[idx]];
+  renderYoutube();
+}
+
+function deleteYT(id) { D.youtube = D.youtube.filter(i=>i.id!==id); renderYoutube(); buildHomeGrid(); toast('মুছে গেছে'); }
+
+/* ============================================================
+   STAGE WORKS
+============================================================ */
+function saveStage() {
+  const title = document.getElementById('st-title').value.trim();
+  if(!title) return toast('নাটকের নাম দিন');
+  const item = {
+    id:Date.now(), title,
+    role: document.getElementById('st-role').value,
+    director: document.getElementById('st-director').value,
+    venue: document.getElementById('st-venue').value,
+    year: document.getElementById('st-year').value,
+    desc: document.getElementById('st-desc').value,
+    img:null, imgs:[], video: document.getElementById('st-video').value
+  };
+  const imgFiles = document.getElementById('st-imgs').files;
+  const coverFile = document.getElementById('st-cover').files[0];
+
+  let loaded=0, total=(coverFile?1:0)+imgFiles.length;
+  const finish = () => { loaded++; if(loaded>=total||total===0){D.stage.push(item);renderStage();buildHomeGrid();closeModal();toast('✅ মঞ্চ নাটক যোগ হয়েছে');} };
+
+  if(coverFile){const r=new FileReader();r.onload=ev=>{item.img=ev.target.result;finish();};r.readAsDataURL(coverFile);}
+  Array.from(imgFiles).forEach(f=>{const r=new FileReader();r.onload=ev=>{item.imgs.push(ev.target.result);finish();};r.readAsDataURL(f);});
+  if(total===0) finish();
+}
+
+function renderStage() {
+  const el = document.getElementById('stage-list');
+  if(!D.stage.length){el.innerHTML='<div class="empty-state"><div class="empty-icon">🎭</div><div class="empty-text">অ্যাডমিন মোডে মঞ্চ নাটক যোগ করুন।</div></div>';return;}
+  el.innerHTML='';
+  D.stage.forEach((item,i)=>{
+    const div=document.createElement('div');
+    div.className='stage-card item-wrap';
+    makeItemDraggable(div, D.stage, item, renderStage);
+    const thumbs = item.imgs.map(src=>`<img src="${src}" class="career-thumb" onclick="openLB('img','${src}')" alt="">`).join('');
+    div.innerHTML=`
+      <div class="stage-card-left">
+        ${item.img ? `<img src="${item.img}" alt="${item.title}">` : `<div class="stage-card-left-placeholder">🎭</div>`}
+      </div>
+      <div class="stage-card-right">
+        <div class="stage-title">${item.title}</div>
+        ${item.role?`<div class="stage-role">🎭 ভূমিকা: ${item.role}</div>`:''}
+        ${item.director?`<div class="stage-venue">🎬 পরিচালক: ${item.director}</div>`:''}
+        ${item.venue?`<div class="stage-venue">📍 ভেন্যু: ${item.venue}</div>`:''}
+        ${item.year?`<div class="stage-venue">📅 সাল: ${item.year}</div>`:''}
+        ${item.desc?`<div class="stage-desc">${item.desc}</div>`:''}
+        <div class="stage-media">
+          ${thumbs}
+          ${item.video?`<button class="a-btn b" onclick="openLB('vid','${item.video}')">▶ ভিডিও</button>`:''}
+        </div>
+        <div class="item-action-bar">
+          ${i>0?`<button class="a-btn o" onclick="moveSt(${i},-1)">↑</button>`:''}
+          ${i<D.stage.length-1?`<button class="a-btn o" onclick="moveSt(${i},1)">↓</button>`:''}
+          <button class="a-btn r" onclick="deleteSt(${item.id})">🗑️ মুছুন</button>
+        </div>
+      </div>`;
+    el.appendChild(div);
+  });
+}
+
+function moveSt(idx,dir){const ni=idx+dir;if(ni<0||ni>=D.stage.length)return;[D.stage[idx],D.stage[ni]]=[D.stage[ni],D.stage[idx]];renderStage();}
+function deleteSt(id){D.stage=D.stage.filter(s=>s.id!==id);renderStage();buildHomeGrid();toast('মুছে গেছে');}
+
+/* ============================================================
+   ACTING LIFE MEMORIES
+============================================================ */
+let activeActTab = 'stage-mem';
+
+function switchActTab(tab, btn) {
+  activeActTab = tab;
+  document.querySelectorAll('.mem-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.act-tab-content').forEach(c=>c.style.display='none');
+  document.getElementById('act-'+tab).style.display='block';
+}
+
+function saveActLife() {
+  const caption = document.getElementById('al-caption').value;
+  const tab = document.getElementById('al-tab-sel').value;
+  const year = document.getElementById('al-year').value;
+  const text = document.getElementById('al-text').value;
+  const vid = document.getElementById('al-video').value;
+  const imgFiles = document.getElementById('al-imgs').files;
+  const pdfFile = document.getElementById('al-pdf').files[0];
+
+  const item = {id:Date.now(), caption, year, text, video:vid, imgs:[], pdf:null};
+
+  let loaded=0, total=imgFiles.length+(pdfFile?1:0);
+  const finish=()=>{
+    loaded++;
+    if(loaded>=total||total===0){
+      if(!D.actlife) D.actlife={};
+      if(!D.actlife[tab]) D.actlife[tab]=[];
+      D.actlife[tab].push(item);
+      renderActLife(tab);
+      closeModal();
+      toast('✅ স্মৃতি যোগ হয়েছে');
+    }
+  };
+  if(pdfFile){const r=new FileReader();r.onload=ev=>{item.pdf={data:ev.target.result,name:pdfFile.name};finish();};r.readAsDataURL(pdfFile);}
+  Array.from(imgFiles).forEach(f=>{const r=new FileReader();r.onload=ev=>{item.imgs.push(ev.target.result);finish();};r.readAsDataURL(f);});
+  if(total===0) finish();
+}
+
+function renderActLife(tab) {
+  const el = document.getElementById('act-'+tab);
+  if(!el) return;
+  const items = (D.actlife && D.actlife[tab]) || [];
+  if(!items.length){el.innerHTML='<div class="empty-state"><div class="empty-icon">📸</div><div class="empty-text">স্মৃতি যোগ করুন।</div></div>';return;}
+  el.innerHTML='';
+  const grid = document.createElement('div');
+  grid.className='memory-grid';
+  items.forEach((item,i)=>{
+    const card=document.createElement('div');
+    card.className='memory-card item-wrap';
+    const firstImg=item.imgs&&item.imgs[0];
+    card.innerHTML=`
+      ${firstImg?`<img src="${firstImg}" class="memory-img" onclick="openLB('img','${firstImg}')" alt="">`:`<div class="memory-img" style="display:flex;align-items:center;justify-content:center;font-size:2rem;background:#e8eef8">📸</div>`}
+      <div class="memory-caption">
+        ${item.year?`<div class="memory-year">📅 ${item.year}</div>`:''}
+        ${item.caption}
+        ${item.text?`<p style="margin-top:4px;font-size:0.75rem;color:var(--text2)">${item.text}</p>`:''}
+        <div style="display:flex;gap:4px;margin-top:4px;flex-wrap:wrap">
+          ${item.video?`<button class="a-btn b" style="font-size:0.65rem;padding:2px 6px" onclick="openLB('vid','${item.video}')">▶</button>`:''}
+          ${item.pdf?`<button class="a-btn o" style="font-size:0.65rem;padding:2px 6px" onclick="downloadFile('${item.pdf.name}','${item.pdf.data}')">PDF</button>`:''}
+        </div>
+      </div>
+      <div class="item-action-bar" style="padding:0 8px 8px">
+        <button class="a-btn r" onclick="deleteActLife('${tab}',${item.id})">🗑️</button>
+      </div>`;
+    grid.appendChild(card);
+  });
+  el.appendChild(grid);
+}
+
+function deleteActLife(tab,id){
+  if(D.actlife&&D.actlife[tab]) D.actlife[tab]=D.actlife[tab].filter(m=>m.id!==id);
+  renderActLife(tab);
+  toast('মুছে গেছে');
+}
+
+/* ============================================================
+   AWARDS
+============================================================ */
+function saveAward() {
+  const title = document.getElementById('aw-title').value.trim();
+  if(!title) return toast('পুরস্কারের নাম দিন');
+  const item = {
+    id:Date.now(), title,
+    org: document.getElementById('aw-org').value,
+    year: document.getElementById('aw-year').value,
+    desc: document.getElementById('aw-desc').value,
+    icon: document.getElementById('aw-icon').value||'🏆'
+  };
+  if(!D.awards) D.awards=[];
+  D.awards.push(item);
+  renderAwards();
+  closeModal();
+  toast('✅ পুরস্কার যোগ হয়েছে');
+}
+
+function renderAwards() {
+  const el = document.getElementById('awards-list');
+  if(!D.awards||!D.awards.length){el.innerHTML='<div class="empty-state"><div class="empty-icon">🏆</div><div class="empty-text">অ্যাডমিন মোডে পুরস্কার যোগ করুন।</div></div>';return;}
+  el.innerHTML='';
+  D.awards.forEach((item,i)=>{
+    const div=document.createElement('div');
+    div.className='award-card item-wrap';
+    makeItemDraggable(div, D.awards, item, renderAwards);
+    div.innerHTML=`
+      <div class="award-icon-wrap">${item.icon}</div>
+      <div class="award-info">
+        <div class="award-title">${item.title}</div>
+        ${item.org?`<div class="award-org">🏛️ ${item.org}</div>`:''}
+        ${item.year?`<span class="award-year">📅 ${item.year}</span>`:''}
+        ${item.desc?`<div class="award-desc">${item.desc}</div>`:''}
+        <div class="item-action-bar"><button class="a-btn r" onclick="deleteAward(${item.id})">🗑️ মুছুন</button></div>
+      </div>`;
+    el.appendChild(div);
+  });
+}
+
+function deleteAward(id){D.awards=D.awards.filter(a=>a.id!==id);renderAwards();toast('মুছে গেছে');}
+
+
+/* ============================================================
+   BANNER SLIDER
+============================================================ */
+let bannerSlides = [];   // {id, src, caption, sub}
+let bannerCurrent = 0;
+let bannerTimer = null;
+const BANNER_DELAY = 4000;
+
+function initBanner() {
+  bannerRender();
+  bannerAutoPlay();
+}
+
+function addBannerImgs(e) {
+  const files = Array.from(e.target.files);
+  if(!files.length) return;
+  let loaded = 0;
+  files.forEach(f => {
+    const r = new FileReader();
+    r.onload = ev => {
+      bannerSlides.push({id:Date.now()+loaded, src:ev.target.result, caption:'', sub:''});
+      loaded++;
+      if(loaded === files.length) {
+        bannerRender();
+        toast('✅ ব্যানার ছবি যোগ হয়েছে');
+        document.getElementById('banner-img-input').value = '';
+      }
+    };
+    r.readAsDataURL(f);
+  });
+}
+
+function bannerRender() {
+  const slider = document.getElementById('banner-slider');
+  // remove old dynamic slides
+  slider.querySelectorAll('.banner-dyn').forEach(el => el.remove());
+
+  const welcome = document.getElementById('banner-welcome');
+  const emptyHint = document.getElementById('banner-empty-hint');
+  const prevBtn = document.getElementById('banner-prev');
+  const nextBtn = document.getElementById('banner-next');
+  const badge = document.getElementById('banner-badge');
+  const dots = document.getElementById('banner-dots');
+
+  if(!bannerSlides.length) {
+    welcome.classList.add('active');
+    if(emptyHint) emptyHint.style.display='flex';
+    prevBtn.style.display='none';
+    nextBtn.style.display='none';
+    badge.style.display='none';
+    dots.innerHTML='';
+    return;
+  }
+
+  // hide welcome text when images exist
+  welcome.classList.remove('active');
+  if(emptyHint) emptyHint.style.display='none';
+
+  // insert slides
+  bannerSlides.forEach((sl, i) => {
+    const div = document.createElement('div');
+    div.className = 'banner-slide banner-dyn' + (i===0?' active':'');
+    div.id = 'bslide-'+sl.id;
+    div.innerHTML = `
+      <img src="${sl.src}" alt="${sl.caption||'ব্যানার'}">
+      <div class="banner-slide-overlay"></div>
+      ${sl.caption?`<div class="banner-slide-text"><div class="banner-slide-title">${sl.caption}</div>${sl.sub?`<div class="banner-slide-sub">${sl.sub}</div>`:''}</div>`:''}`;
+    // insert before arrows
+    slider.insertBefore(div, prevBtn);
+  });
+
+  prevBtn.style.display = bannerSlides.length > 1 ? 'flex' : 'none';
+  nextBtn.style.display = bannerSlides.length > 1 ? 'flex' : 'none';
+  badge.style.display = 'block';
+
+  bannerCurrent = 0;
+  buildBannerDots();
+  updateBannerActive();
+  bannerAutoPlay();
+}
+
+function buildBannerDots() {
+  const dots = document.getElementById('banner-dots');
+  dots.innerHTML = '';
+  bannerSlides.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.className = 'banner-dot' + (i===0?' active':'');
+    d.onclick = () => bannerGo(i);
+    dots.appendChild(d);
+  });
+}
+
+function bannerGo(idx) {
+  const slides = document.querySelectorAll('.banner-dyn');
+  if(!slides.length) return;
+  slides[bannerCurrent]?.classList.remove('active');
+  document.querySelectorAll('.banner-dot')[bannerCurrent]?.classList.remove('active');
+  bannerCurrent = (idx + bannerSlides.length) % bannerSlides.length;
+  slides[bannerCurrent]?.classList.add('active');
+  document.querySelectorAll('.banner-dot')[bannerCurrent]?.classList.add('active');
+  updateBannerActive();
+}
+
+function bannerMove(dir) {
+  clearInterval(bannerTimer);
+  bannerGo(bannerCurrent + dir);
+  bannerAutoPlay();
+}
+
+function updateBannerActive() {
+  const badge = document.getElementById('banner-badge');
+  if(badge) badge.textContent = (bannerCurrent+1) + ' / ' + bannerSlides.length;
+}
+
+function bannerAutoPlay() {
+  clearInterval(bannerTimer);
+  if(bannerSlides.length > 1) {
+    bannerTimer = setInterval(() => bannerGo(bannerCurrent + 1), BANNER_DELAY);
+  }
+}
+
+function deleteBannerSlide(id) {
+  bannerSlides = bannerSlides.filter(s => s.id !== id);
+  bannerCurrent = 0;
+  bannerRender();
+  toast('ব্যানার ছবি মুছে গেছে');
+}
+
+
+/* ============================================================
+   PARTICLE BACKGROUND
+============================================================ */
+function initParticles() {
+  const canvas = document.getElementById('particle-canvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w, h, particles = [];
+  function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const colors = ['#7c3aed', '#ff2d75', '#00f0ff', '#39ff88'];
+  const COUNT = window.innerWidth < 700 ? 35 : 70;
+  for(let i=0;i<COUNT;i++){
+    particles.push({
+      x: Math.random()*w, y: Math.random()*h,
+      r: Math.random()*1.8+0.6,
+      dx: (Math.random()-0.5)*0.3, dy: (Math.random()-0.5)*0.3,
+      color: colors[Math.floor(Math.random()*colors.length)],
+      alpha: Math.random()*0.5+0.2
+    });
+  }
+
+  function tick() {
+    ctx.clearRect(0,0,w,h);
+    particles.forEach(p => {
+      p.x += p.dx; p.y += p.dy;
+      if(p.x<0||p.x>w) p.dx*=-1;
+      if(p.y<0||p.y>h) p.dy*=-1;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = p.alpha;
+      ctx.shadowBlur = 8;
+      ctx.shadowColor = p.color;
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(tick);
+  }
+  tick();
+}
+
+function initScrollReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, {threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+}
+
+
+/* ============================================================
+   LANGUAGE SYSTEM
+============================================================ */
+let currentLang = 'bn';
+
+const UI_STRINGS = {
+  'অ্যাডমিন লগইন': 'Admin Login',
+  '🔓 অ্যাডমিন মোড': '🔓 Admin Mode',
+  'হোম': 'Home',
+  'আমার সম্পর্কে': 'About Me',
+  'ক্যারিয়ার': 'Career',
+  'ইউটিউব নাটক': 'YouTube Works',
+  'মঞ্চ নাটক': 'Stage Plays',
+  'অভিনয় স্মৃতি': 'Acting Memories',
+  'পুরস্কার': 'Awards',
+  'দক্ষতা': 'Skills',
+  'প্রশিক্ষণ': 'Training',
+  'ব্যক্তিগত স্মৃতি': 'Personal Memories',
+  'প্লেলিস্ট': 'Playlist',
+  'লাইব্রেরি': 'Library',
+  'ব্লগ': 'Blog',
+  'মন্তব্য': 'Comments',
+  'যোগাযোগ': 'Contact'
+};
+
+// Generic translator: if item has explicit _en text use it, else fallback to dictionary, else return original
+function t(bnText, enText) {
+  if(currentLang === 'en') {
+    if(enText) return enText;
+    if(UI_STRINGS[bnText]) return UI_STRINGS[bnText];
+    return bnText; // fallback: show original if no translation provided
+  }
+  return bnText;
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  document.getElementById('lang-bn-btn').classList.toggle('active', lang==='bn');
+  document.getElementById('lang-en-btn').classList.toggle('active', lang==='en');
+  document.documentElement.lang = lang === 'bn' ? 'bn' : 'en';
+  document.getElementById('admin-btn-label').textContent = D.adminMode
+    ? (lang==='bn'?'অ্যাডমিন মোড':'Admin Mode')
+    : (lang==='bn'?'অ্যাডমিন লগইন':'Admin Login');
+  buildNav();
+  buildSidebarMenu();
+  buildHomeGrid();
+  toast(lang==='bn' ? '🇧🇩 বাংলা মোড চালু' : '🇬🇧 English mode enabled');
+}
+
+/* ============================================================
+   START
+============================================================ */
+init();
+</script>
+</body>
+</html>
